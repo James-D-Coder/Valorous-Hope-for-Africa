@@ -1,0 +1,16 @@
+node_modules
+/.next/
+/out/
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# Local pre-build archives & raw media backups (kept locally, excluded from GitHub)
+/media/
+/agric/
+/edu/
+/en/
+/entre/
+/lead/
+/med/
+/v & e/

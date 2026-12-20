@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valorous Hope for African Youths (VHAY) — UI/UX & Motion Prototype v2</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --vhay-ivory: #FAF7F2;
+      --vhay-stone: #F1EAE0;
+      --vhay-white: #FFFFFF;
+      --vhay-ink: #171411;
+      --vhay-muted: #5C5349;
+      --vhay-gold: #B6812E;
+      --vhay-gold-light: #D4A14D;
+      --vhay-gold-soft: #F7EFE0;
+      --vhay-forest: #1E4D3B;
+      --vhay-terracotta: #9E3B2E;
+      --vhay-border: #E5DDD0;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #11100E;
+      color: var(--vhay-ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .font-serif-editorial {
+      font-family: Georgia, "Times New Roman", Times, serif;
+    }
+
+    /* Section Reveal Choreography */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-visible .stagger-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Kinetic Entrance */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-anim-1 { animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+    .hero-anim-2 { animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+    .hero-anim-3 { animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
+    .hero-anim-4 { animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both; }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-badge { animation: subtleFloat 5s ease-in-out infinite; }
+
+    @keyframes agendaCrossfade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .agenda-panel-enter { animation: agendaCrossfade 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* VHAY Double Gold Corner Frame */
+    .gold-corner-frame { position: relative; }
+    .gold-corner-frame::before,
+    .gold-corner-frame::after {
+      content: "";
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      pointer-events: none;
+    }
+    .gold-corner-frame::before {
+      top: 10px; left: 10px;
+      border-top: 2px solid var(--vhay-gold);
+      border-left: 2px solid var(--vhay-gold);
+    }
+    .gold-corner-frame::after {
+      bottom: 10px; right: 10px;
+      border-bottom: 2px solid var(--vhay-gold);
+      border-right: 2px solid var(--vhay-gold);
+    }
+
+    .media-slot-bg {
+      background-image: radial-gradient(rgba(182, 129, 46, 0.16) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .media-badge-hidden .media-badge-pill { display: none; }
+
+    /* Viewport Simulation */
+    .canvas-shell { transition: max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .canvas-shell.mobile-preview {
+      max-width: 400px;
+      border-left: 8px solid #2A2621;
+      border-right: 8px solid #2A2621;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Force mobile layout inside 400px simulator even on wide desktop screens */
+    .canvas-shell.mobile-preview .desktop-only-nav { display: none !important; }
+    .canvas-shell.mobile-preview .mobile-only-trigger { display: inline-flex !important; }
+    .canvas-shell.mobile-preview .agenda-desktop-grid { display: none !important; }
+    .canvas-shell.mobile-preview .agenda-mobile-accordion { display: block !important; }
+    .canvas-shell.mobile-preview .hero-grid { grid-template-columns: 1fr !important; }
+    .canvas-shell.mobile-preview .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .canvas-shell.mobile-preview .split-2col { grid-template-columns: 1fr !important; }
+    .canvas-shell.mobile-preview .prog-grid { grid-template-columns: 1fr !important; }
+    .canvas-shell.mobile-preview .footer-grid { grid-template-columns: 1fr !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-section, .stagger-item, .hero-anim-1, .hero-anim-2, .hero-anim-3, .hero-anim-4, .float-badge {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- PROTOTYPE STUDIO CONTROL BAR -->
+  <header class="sticky top-0 z-50 bg-[#171411]/95 backdrop-blur border-b border-[#2E2923] text-[#FAF7F2] px-3 sm:px-5 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#B6812E] text-[#171411] font-bold text-xs shrink-0">UX</span>
+        <div class="min-w-0">
+          <div class="text-xs font-semibold tracking-wide text-[#FAF7F2] truncate">VHAY UI/UX Prototype v2</div>
+          <div class="text-[11px] text-[#B8AFA3] truncate">Real Media • Mobile Brand Fix • Vertical Agenda • Get Involved • NGO Footer</div>
+        </div>
+      </div>
+
+      <!-- Studio Mode Tabs -->
+      <nav class="flex items-center gap-1 overflow-x-auto max-w-full py-0.5" aria-label="Prototype views">
+        <button onclick="switchPage('home')" id="tab-home" class="studio-tab px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap bg-[#B6812E] text-[#171411] transition">Home Page</button>
+        <button onclick="switchPage('involved')" id="tab-involved" class="studio-tab px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap text-[#D4CBC0] hover:bg-[#2A251F] transition">Get Involved Page</button>
+        <button onclick="switchPage('architecture')" id="tab-architecture" class="studio-tab px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap text-[#D4CBC0] hover:bg-[#2A251F] transition">9-Page Sitemap</button>
+        <button onclick="switchPage('motion')" id="tab-motion" class="studio-tab px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap text-[#D4CBC0] hover:bg-[#2A251F] transition">Design &amp; Motion</button>
+      </nav>
+
+      <!-- Studio Utilities -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="toggleMediaBadges()" id="btn-media-toggle" class="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[#3E372E] bg-[#24201B] text-[#E8DFD3] hover:border-[#B6812E] transition">
+          Media Slots: ON
+        </button>
+        <button onclick="toggleViewport()" id="btn-viewport" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-md text-xs font-medium border border-[#3E372E] bg-[#24201B] text-[#E8DFD3] hover:border-[#B6812E] transition">
+          Desktop View
+        </button>
+        <button onclick="replayAnimations()" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-[#2C261E] border border-[#B6812E]/50 text-[#F3D191] hover:bg-[#B6812E] hover:text-[#171411] transition">
+          ↻ Replay
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- SITE SHELL (SHARED NAVBAR + PAGE CONTENT + NGO FOOTER)    -->
+  <!-- ========================================================= -->
+  <div id="site-shell-wrap" class="py-0 sm:py-4">
+    <div id="website-canvas" class="canvas-shell mx-auto max-w-7xl bg-[var(--vhay-ivory)] text-[var(--vhay-ink)] shadow-2xl overflow-hidden sm:rounded-xl border border-[#2E2923]">
+
+      <!-- SITE NAVBAR (MOBILE-FIRST: FULL ORG NAME ALWAYS VISIBLE!) -->
+      <div class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur border-b border-[var(--vhay-border)] px-4 sm:px-8 py-3">
+        <div class="flex items-center justify-between gap-3">
+          <!-- Brand Lockup: Never truncated on mobile -->
+          <a href="#top" onclick="switchPage('home')" class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+            <img src="../media/brand/vhay-logo-light.jpg" alt="VHAY Logo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg object-contain bg-white border border-[var(--vhay-border)] p-0.5 shadow-xs shrink-0" />
+            <div class="min-w-0">
+              <div class="font-serif-editorial font-bold text-[13px] sm:text-base text-[var(--vhay-ink)] leading-snug">
+                Valorous Hope for African Youths
+              </div>
+              <div class="text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase text-[var(--vhay-gold)]">
+                VHAY • One Africa, Reborn
+              </div>
+            </div>
+          </a>
+
+          <!-- Desktop Links & CTAs (Hidden on Mobile so Org Name gets full width) -->
+          <div class="desktop-only-nav hidden lg:flex items-center gap-5 text-xs font-medium text-[var(--vhay-muted)]">
+            <a href="#about" onclick="goHomeSection('about')" class="hover:text-[var(--vhay-gold)] transition">About</a>
+            <a href="#agenda" onclick="goHomeSection('agenda')" class="hover:text-[var(--vhay-gold)] transition">7-Point Agenda</a>
+            <a href="#ebonyi" onclick="goHomeSection('ebonyi')" class="hover:text-[var(--vhay-gold)] transition">Impact</a>
+            <a href="#programmes" onclick="goHomeSection('programmes')" class="hover:text-[var(--vhay-gold)] transition">Programmes</a>
+            <a href="#media" onclick="goHomeSection('media')" class="hover:text-[var(--vhay-gold)] transition">Media</a>
+            <button onclick="switchPage('involved')" class="hover:text-[var(--vhay-gold)] transition font-semibold text-[var(--vhay-ink)]">Get Involved</button>
+          </div>
+
+          <div class="desktop-only-nav hidden lg:flex items-center gap-2 shrink-0">
+            <button onclick="switchPage('involved', 'partner')" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--vhay-gold)] text-[var(--vhay-gold)] hover:bg-[var(--vhay-gold-soft)] transition">
+              Partner With Us
+            </button>
+            <button onclick="switchPage('involved', 'scholar')" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--vhay-ink)] text-white hover:bg-[var(--vhay-gold)] hover:text-[#171411] transition">
+              Get Involved
+            </button>
+          </div>
+
+          <!-- Mobile Hamburger Toggle (Compact icon only, leaves full room for Org Name!) -->
+          <button onclick="toggleMobileMenu()" id="mobile-menu-btn" aria-label="Open navigation menu" class="mobile-only-trigger lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[var(--vhay-border)] bg-white text-[var(--vhay-ink)] hover:border-[var(--vhay-gold)] transition shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Slide-Down Navigation Drawer -->
+        <div id="mobile-drawer" class="hidden pt-3 pb-2 mt-3 border-t border-[var(--vhay-border)] space-y-2">
+          <div class="grid grid-cols-2 gap-2 text-xs font-medium">
+            <button onclick="goHomeSection('about'); toggleMobileMenu(false)" class="text-left px-3 py-2 rounded-lg bg-white border border-[var(--vhay-border)]">About Us</button>
+            <button onclick="goHomeSection('agenda'); toggleMobileMenu(false)" class="text-left px-3 py-2 rounded-lg bg-white border border-[var(--vhay-border)]">7-Point Agenda</button>
+            <button onclick="goHomeSection('ebonyi'); toggleMobileMenu(false)" class="text-left px-3 py-2 rounded-lg bg-white border border-[var(--vhay-border)]">Needs Assessment</button>
+            <button onclick="goHomeSection('programmes'); toggleMobileMenu(false)" class="text-left px-3 py-2 rounded-lg bg-white border border-[var(--vhay-border)]">Programmes</button>
+            <button onclick="goHomeSection('media'); toggleMobileMenu(false)" class="text-left px-3 py-2 rounded-lg bg-white border border-[var(--vhay-border)]">Media &amp; Videos</button>
+            <button onclick="switchPage('involved'); toggleMobileMenu(false)" class="text-left px-3 py-2 rounded-lg bg-[var(--vhay-gold-soft)] border border-[var(--vhay-gold)] font-semibold">Get Involved</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="switchPage('involved', 'partner'); toggleMobileMenu(false)" class="px-3 py-2.5 rounded-lg text-xs font-semibold border border-[var(--vhay-gold)] text-[var(--vhay-gold)] bg-white">
+              Partner With Us
+            </button>
+            <button onclick="switchPage('involved', 'volunteer'); toggleMobileMenu(false)" class="px-3 py-2.5 rounded-lg text-xs font-semibold bg-[var(--vhay-ink)] text-white">
+              Volunteer / Donate
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- PAGE 1: HOME PAGE                                         -->
+      <!-- ========================================================= -->
+      <main id="page-home">
+
+        <!-- SECTION 1: HERO (With Real v_hero_video.mp4) -->
+        <section id="top" class="relative px-4 sm:px-8 pt-8 pb-12 sm:py-14 bg-gradient-to-b from-[#FAF7F2] via-[#F7F1E6] to-[#FAF7F2] border-b border-[var(--vhay-border)]">
+          <div class="hero-grid grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-6 space-y-4">
+              <div class="hero-anim-1 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[var(--vhay-border)] shadow-xs text-[11px] sm:text-xs font-medium text-[var(--vhay-muted)]">
+                <span class="w-2 h-2 rounded-full bg-[var(--vhay-gold)]"></span>
+                Valorous Hope for African Youths (VHAY) • Est. July 2022
+              </div>
+
+              <h1 class="hero-anim-2 font-serif-editorial text-3xl sm:text-5xl font-bold tracking-tight text-[var(--vhay-ink)] leading-[1.12]">
+                Restoring Hope, Raising Leaders, <span class="text-[var(--vhay-gold)]">Rebuilding Africa.</span>
+              </h1>
+
+              <p class="hero-anim-3 text-sm sm:text-base text-[var(--vhay-muted)] leading-relaxed max-w-xl">
+                A Pan-African non-profit equipping young Africans with practical vocational &amp; digital skills, productive startup tools, educational scholarships, medical outreach, and civic leadership.
+              </p>
+
+              <div class="hero-anim-4 flex flex-wrap items-center gap-3 pt-1">
+                <a href="#agenda" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--vhay-gold)] text-[#171411] hover:bg-[#C79138] shadow-sm transition">
+                  Explore 7-Point Agenda →
+                </a>
+                <button onclick="switchPage('involved')" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[var(--vhay-border)] text-[var(--vhay-ink)] hover:border-[var(--vhay-gold)] transition">
+                  Get Involved / Partner
+                </button>
+              </div>
+
+              <div class="hero-anim-4 pt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--vhay-muted)]">
+                <span><strong class="text-[var(--vhay-ink)]">Building Hope.</strong> Inspiring Generations. Preserving Legacies.</span>
+              </div>
+            </div>
+
+            <!-- Hero Video Frame (Real Uploaded v_hero_video.mp4) -->
+            <div class="lg:col-span-6 hero-anim-4 relative">
+              <div class="gold-corner-frame rounded-2xl bg-white p-2.5 sm:p-3 border border-[var(--vhay-border)] shadow-lg">
+                <div class="relative aspect-video rounded-xl bg-[#171411] overflow-hidden">
+                  <span class="media-badge-pill absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-[#B6812E] text-[#171411] text-[10px] font-bold tracking-wide">
+                    MEDIA-01 • v_hero_video.mp4
+                  </span>
+                  <video src="../media/videos/v_hero_video.mp4" autoplay muted loop playsinline controls class="w-full h-full object-cover"></video>
+                </div>
+              </div>
+
+              <!-- Floating Fieldwork Card -->
+              <div class="float-badge -mt-5 ml-3 sm:ml-6 relative z-10 inline-flex items-center gap-3 bg-white border border-[var(--vhay-border)] rounded-xl px-3.5 py-2 shadow-md">
+                <div class="w-8 h-8 rounded-lg bg-[var(--vhay-gold-soft)] text-[var(--vhay-gold)] flex items-center justify-center font-bold text-xs">13</div>
+                <div>
+                  <div class="text-xs font-bold text-[var(--vhay-ink)]">All 13 Ebonyi LGAs Assessed</div>
+                  <div class="text-[11px] text-[var(--vhay-muted)]">70+ Communities Engaged (Oct 2025)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: IMPACT & TRANSPARENCY STRIP -->
+        <section class="reveal-section px-4 sm:px-8 py-10 bg-white border-b border-[var(--vhay-border)]">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-widest text-[var(--vhay-gold)]">Measured Reach &amp; Accountability</div>
+              <h2 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--vhay-ink)]">Our Footprint Across Nigeria &amp; Africa</h2>
+            </div>
+
+            <div class="inline-flex rounded-lg bg-[var(--vhay-ivory)] p-1 border border-[var(--vhay-border)] text-xs">
+              <button onclick="setStatsMode('verified')" id="stats-btn-verified" class="px-3 py-1.5 rounded-md font-semibold bg-[#171411] text-white transition">Feb 2026 Verified Profile</button>
+              <button onclick="setStatsMode('web')" id="stats-btn-web" class="px-3 py-1.5 rounded-md font-medium text-[var(--vhay-muted)] hover:text-[var(--vhay-ink)] transition">Indexed Site Figures</button>
+            </div>
+          </div>
+
+          <div id="stats-grid" class="stats-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4"></div>
+
+          <div class="mt-4 px-3.5 py-2.5 rounded-lg bg-[var(--vhay-ivory)] border border-[var(--vhay-border)] text-xs text-[var(--vhay-muted)] flex items-start gap-2">
+            <span class="text-[var(--vhay-gold)] font-bold">ℹ</span>
+            <span id="stats-footnote-text"></span>
+          </div>
+        </section>
+
+        <!-- SECTION 3: VISION, MISSION & PHILOSOPHY -->
+        <section id="about" class="reveal-section px-4 sm:px-8 py-14 bg-[var(--vhay-ivory)] border-b border-[var(--vhay-border)]">
+          <div class="split-2col grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-6 space-y-5">
+              <div class="stagger-item gold-corner-frame bg-white rounded-2xl p-6 sm:p-7 border border-[var(--vhay-border)] shadow-sm" style="transition-delay: 0.05s">
+                <div class="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">Our Vision</div>
+                <h3 class="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--vhay-ink)] mb-2.5">A Prosperous, Peaceful &amp; Self-Reliant Africa</h3>
+                <p class="text-sm text-[var(--vhay-muted)] leading-relaxed">
+                  To raise a new generation of visionary, value-driven, and purpose-centered African Youths who will transform education, governance, and innovation, building a prosperous, peaceful, and self-reliant Africa.
+                </p>
+              </div>
+
+              <div class="stagger-item gold-corner-frame bg-white rounded-2xl p-6 sm:p-7 border border-[var(--vhay-border)] shadow-sm" style="transition-delay: 0.14s">
+                <div class="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">Our Mission</div>
+                <h3 class="font-serif-editorial text-lg sm:text-xl font-bold text-[var(--vhay-ink)] mb-2.5">Empower, Educate &amp; Engage</h3>
+                <p class="text-sm text-[var(--vhay-muted)] leading-relaxed">
+                  To empower, educate and engage African youths through leadership development, entrepreneurship, education, healthcare, and environmental sustainability — providing platforms that connect young people to opportunities, amplify their voices and position them as key drivers of Africa’s transformation.
+                </p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 stagger-item bg-white rounded-2xl p-6 sm:p-7 border border-[var(--vhay-border)] shadow-sm" style="transition-delay: 0.22s">
+              <div class="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">Organisational Philosophy</div>
+              <h3 class="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--vhay-ink)] mb-2">Beyond Temporary Assistance</h3>
+              <p class="text-xs sm:text-sm text-[var(--vhay-muted)] leading-relaxed mb-5">
+                Giving someone a skill without equipment limits its benefit. VHAY connects every intervention to real economic capacity:
+              </p>
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><span class="text-xs sm:text-sm font-semibold">Education</span><span class="text-xs text-[var(--vhay-gold)] font-bold">⇄</span><span class="text-xs sm:text-sm text-[var(--vhay-muted)]">Real Opportunity</span></div>
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><span class="text-xs sm:text-sm font-semibold">Skills Acquisition</span><span class="text-xs text-[var(--vhay-gold)] font-bold">⇄</span><span class="text-xs sm:text-sm text-[var(--vhay-muted)]">Productive Equipment</span></div>
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><span class="text-xs sm:text-sm font-semibold">Entrepreneurship</span><span class="text-xs text-[var(--vhay-gold)] font-bold">⇄</span><span class="text-xs sm:text-sm text-[var(--vhay-muted)]">Economic Independence</span></div>
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><span class="text-xs sm:text-sm font-semibold">Healthcare</span><span class="text-xs text-[var(--vhay-gold)] font-bold">⇄</span><span class="text-xs sm:text-sm text-[var(--vhay-muted)]">Human Development</span></div>
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><span class="text-xs sm:text-sm font-semibold">Agriculture</span><span class="text-xs text-[var(--vhay-gold)] font-bold">⇄</span><span class="text-xs sm:text-sm text-[var(--vhay-muted)]">Food Security</span></div>
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><span class="text-xs sm:text-sm font-semibold">Environmental Care</span><span class="text-xs text-[var(--vhay-gold)] font-bold">⇄</span><span class="text-xs sm:text-sm text-[var(--vhay-muted)]">Sustainable Communities</span></div>
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><span class="text-xs sm:text-sm font-semibold">Leadership Development</span><span class="text-xs text-[var(--vhay-gold)] font-bold">⇄</span><span class="text-xs sm:text-sm text-[var(--vhay-muted)]">Responsible Governance</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: SEVEN-POINT AGENDA (VERTICAL ACCORDION ON MOBILE + SPLIT ON DESKTOP!) -->
+        <section id="agenda" class="reveal-section px-4 sm:px-8 py-14 bg-white border-b border-[var(--vhay-border)]">
+          <div class="max-w-2xl mb-8">
+            <div class="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">Strategic Framework</div>
+            <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--vhay-ink)]">The Seven-Point Agenda of VHAY</h2>
+            <p class="text-xs sm:text-sm text-[var(--vhay-muted)] mt-2">
+              All seven pillars are visible at once in a vertical stack — tap any pillar to inspect interventions, systemic challenges solved, and expected outcomes.
+            </p>
+          </div>
+
+          <!-- Mobile & Tablet: Vertical Expandable Accordion Stack (NO Horizontal Scrolling!) -->
+          <div class="agenda-mobile-accordion lg:hidden space-y-2.5" id="agenda-accordion-mobile"></div>
+
+          <!-- Desktop: Vertical Rail + Detail Panel -->
+          <div class="agenda-desktop-grid hidden lg:grid grid-cols-12 gap-6 items-start">
+            <div class="col-span-5 flex flex-col gap-2" id="agenda-tabs-desktop"></div>
+            <div class="col-span-7" id="agenda-detail-desktop"></div>
+          </div>
+
+          <!-- Five Aims Banner -->
+          <div class="mt-10 rounded-2xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)] p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[var(--vhay-gold)]">Project Goals &amp; Objectives (Ebonyi State Pilot)</span>
+                <h3 class="font-serif-editorial text-lg font-bold text-[var(--vhay-ink)]">The Five Aims of VHAY</h3>
+              </div>
+              <span class="text-xs text-[var(--vhay-muted)]">Aligned with VHAY project slides</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <div class="p-3.5 rounded-xl bg-white border border-[var(--vhay-border)]"><div class="text-lg font-serif-editorial font-bold text-[var(--vhay-gold)]">01.</div><p class="text-xs text-[var(--vhay-ink)] font-medium mt-1">Reduce poverty through skill-based empowerment.</p></div>
+              <div class="p-3.5 rounded-xl bg-white border border-[var(--vhay-border)]"><div class="text-lg font-serif-editorial font-bold text-[var(--vhay-gold)]">02.</div><p class="text-xs text-[var(--vhay-ink)] font-medium mt-1">Provide free medical services to indigent and vulnerable citizens.</p></div>
+              <div class="p-3.5 rounded-xl bg-white border border-[var(--vhay-border)]"><div class="text-lg font-serif-editorial font-bold text-[var(--vhay-gold)]">03.</div><p class="text-xs text-[var(--vhay-ink)] font-medium mt-1">Collect accurate, verifiable data to drive policy and humanitarian reach.</p></div>
+              <div class="p-3.5 rounded-xl bg-white border border-[var(--vhay-border)]"><div class="text-lg font-serif-editorial font-bold text-[var(--vhay-gold)]">04.</div><p class="text-xs text-[var(--vhay-ink)] font-medium mt-1">Promote social inclusion, peacebuilding, and sustainable economic development.</p></div>
+              <div class="p-3.5 rounded-xl bg-white border border-[var(--vhay-border)]"><div class="text-lg font-serif-editorial font-bold text-[var(--vhay-gold)]">05.</div><p class="text-xs text-[var(--vhay-ink)] font-medium mt-1">Boost Nigeria’s GDP by turning citizens into job creators &amp; tax contributors, starting in Ebonyi.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: EBONYI NEEDS ASSESSMENT -->
+        <section id="ebonyi" class="reveal-section px-4 sm:px-8 py-14 bg-[#171411] text-[#FAF7F2]">
+          <div class="split-2col grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B6812E]/20 border border-[#B6812E]/40 text-xs font-semibold text-[#F3D191]">
+                Evidence-Based Development • October 2025 Fieldwork
+              </div>
+              <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold leading-tight">
+                13 LGAs. 70+ Communities. Real Needs Before Assumptions.
+              </h2>
+              <p class="text-xs sm:text-sm text-[#CEC5B9] leading-relaxed">
+                In October 2025, VHAY conducted a physical community needs assessment across all 13 Local Government Areas of Ebonyi State. Select a documented challenge below to inspect findings and VHAY’s response.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1" id="ebonyi-pills"></div>
+              <div id="ebonyi-card" class="rounded-2xl bg-[#221E19] border border-[#383128] p-5 space-y-2.5"></div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <div class="relative aspect-[16/10] rounded-2xl bg-[#24201A] media-slot-bg border border-[#383128] flex flex-col items-center justify-center p-6 text-center">
+                <span class="media-badge-pill absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#B6812E] text-[#171411] text-[11px] font-bold">
+                  MEDIA-11 • EBONYI NEEDS ASSESSMENT PHOTO (PENDING UPLOAD)
+                </span>
+                <p class="font-serif-editorial text-base font-semibold text-[#FAF7F2]">Field Engagement &amp; Community Visits</p>
+                <p class="text-xs text-[#B8AFA3] mt-1 max-w-sm">Awaiting original photos of Ebonyi community dialogues, rural water points, school infrastructure, and Akaeze (Ivo LGA).</p>
+              </div>
+              <div class="rounded-xl bg-[#2A231B] border-l-4 border-[#D4A14D] p-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#F3D191]">Documented Case Study — Akaeze, Ivo LGA</div>
+                <p class="text-xs sm:text-sm text-[#E5DDD0] mt-1 leading-relaxed">
+                  Reported electricity infrastructure remaining without a functioning power supply for over a decade — underscoring why VHAY pairs skills training with basic infrastructure advocacy.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: PROGRAMMES & EQUIPMENT (Includes Real Scholarship Photo!) -->
+        <section id="programmes" class="reveal-section px-4 sm:px-8 py-14 bg-[var(--vhay-ivory)] border-b border-[var(--vhay-border)]">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">Practical Interventions</div>
+              <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--vhay-ink)]">Skills Paired With Productive Tools</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--vhay-muted)] max-w-md">
+              Our empowerment model bridges the gap between classroom instruction and earning a livelihood by distributing startup equipment.
+            </p>
+          </div>
+
+          <div class="prog-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="stagger-item bg-white rounded-2xl p-5 border border-[var(--vhay-border)] shadow-xs flex flex-col justify-between" style="transition-delay:0.05s">
+              <div>
+                <div class="h-36 rounded-xl bg-[var(--vhay-ivory)] media-slot-bg border border-[var(--vhay-border)] mb-4 relative flex items-center justify-center p-3 text-center">
+                  <span class="media-badge-pill absolute top-2 left-2 px-2 py-0.5 rounded bg-[#171411] text-white text-[10px] font-bold">MEDIA-04 (NEED PHOTO)</span>
+                  <span class="text-xs text-[var(--vhay-muted)]">Equipment Handover Photo (Laptops, Sewing, Baking, Shoemaking)</span>
+                </div>
+                <h3 class="font-serif-editorial text-base font-bold">Vocational &amp; Digital Empowerment</h3>
+                <p class="text-xs text-[var(--vhay-muted)] mt-1.5 leading-relaxed">Free training + distribution of laptops, sewing machines, shoemaking tools, baking ovens, and beauty kits.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[var(--vhay-border)] text-xs font-semibold text-[var(--vhay-gold)]">Training + Tools Model →</div>
+            </div>
+
+            <!-- REAL UPLOADED SCHOLARSHIP PHOTO -->
+            <div class="stagger-item bg-white rounded-2xl p-5 border border-[var(--vhay-border)] shadow-xs flex flex-col justify-between" style="transition-delay:0.12s">
+              <div>
+                <div class="h-36 rounded-xl overflow-hidden border border-[var(--vhay-border)] mb-4 relative bg-[#171411]">
+                  <span class="media-badge-pill absolute top-2 left-2 z-10 px-2 py-0.5 rounded bg-[#B6812E] text-[#171411] text-[10px] font-bold">MEDIA-05 • LOADED</span>
+                  <img src="../media/photos/education-school-support-01.jpg" alt="VHAY school uniform and books support" class="w-full h-full object-cover object-top" />
+                </div>
+                <h3 class="font-serif-editorial text-base font-bold">Scholarships &amp; School Support</h3>
+                <p class="text-xs text-[var(--vhay-muted)] mt-1.5 leading-relaxed">Tuition support, uniforms, learning materials, and retention advocacy for disadvantaged &amp; out-of-school children.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[var(--vhay-border)] text-xs font-semibold text-[var(--vhay-gold)]">Education for All →</div>
+            </div>
+
+            <div class="stagger-item bg-white rounded-2xl p-5 border border-[var(--vhay-border)] shadow-xs flex flex-col justify-between" style="transition-delay:0.19s">
+              <div>
+                <div class="h-36 rounded-xl bg-[var(--vhay-ivory)] media-slot-bg border border-[var(--vhay-border)] mb-4 relative flex items-center justify-center p-3 text-center">
+                  <span class="media-badge-pill absolute top-2 left-2 px-2 py-0.5 rounded bg-[#9E3B2E] text-white text-[10px] font-bold">MEDIA-06 (NEED PHOTO)</span>
+                  <span class="text-xs text-[var(--vhay-muted)]">Ifite Ogwari Medical Outreach Photo</span>
+                </div>
+                <h3 class="font-serif-editorial text-base font-bold">Free Medical Outreaches</h3>
+                <p class="text-xs text-[var(--vhay-muted)] mt-1.5 leading-relaxed">Community health screenings, consultations &amp; maternal support — including outreach in Ifite Ogwari, Anambra.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[var(--vhay-border)] text-xs font-semibold text-[var(--vhay-terracotta)]">Health &amp; Wellness →</div>
+            </div>
+
+            <div class="stagger-item bg-white rounded-2xl p-5 border border-[var(--vhay-border)] shadow-xs flex flex-col justify-between" style="transition-delay:0.26s">
+              <div>
+                <div class="h-36 rounded-xl bg-[var(--vhay-ivory)] media-slot-bg border border-[var(--vhay-border)] mb-4 relative flex items-center justify-center p-3 text-center">
+                  <span class="media-badge-pill absolute top-2 left-2 px-2 py-0.5 rounded bg-[#1E4D3B] text-white text-[10px] font-bold">MEDIA-07 (NEED PHOTO)</span>
+                  <span class="text-xs text-[var(--vhay-muted)]">Smart Agriculture &amp; Sanitation Drive Photo</span>
+                </div>
+                <h3 class="font-serif-editorial text-base font-bold">Agriculture &amp; Environment</h3>
+                <p class="text-xs text-[var(--vhay-muted)] mt-1.5 leading-relaxed">Youth smart-farming sensitisation, food security, sanitation campaigns, and responsible waste management.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[var(--vhay-border)] text-xs font-semibold text-[var(--vhay-forest)]">Sustainable Communities →</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: FOUNDER & 8 CORE VALUES -->
+        <section id="founder" class="reveal-section px-4 sm:px-8 py-14 bg-white border-b border-[var(--vhay-border)]">
+          <div class="split-2col grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-4">
+              <div class="gold-corner-frame rounded-2xl bg-[var(--vhay-ivory)] p-3 border border-[var(--vhay-border)]">
+                <div class="aspect-[4/5] rounded-xl bg-[#201C16] media-slot-bg relative flex flex-col items-center justify-center p-6 text-center text-[#FAF7F2]">
+                  <span class="media-badge-pill absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#B6812E] text-[#171411] text-[11px] font-bold">
+                    MEDIA-02 • FOUNDER PORTRAIT (NEED PHOTO)
+                  </span>
+                  <div class="w-16 h-16 rounded-full border-2 border-[#D4A14D] flex items-center justify-center text-lg font-serif-editorial font-bold text-[#D4A14D] mb-3">AS</div>
+                  <p class="font-serif-editorial font-semibold text-sm">Akuma Shedrack Chukwuebuka</p>
+                  <p class="text-xs text-[#C7BEB2] mt-1">Awaiting official high-resolution portrait</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-8 space-y-6">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">Founder &amp; Leadership</div>
+                <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--vhay-ink)]">Akuma Shedrack Chukwuebuka</h2>
+                <p class="text-xs sm:text-sm text-[var(--vhay-muted)] mt-2 leading-relaxed">
+                  Youth development advocate, environmental advocate, and community-focused leader who founded VHAY in July 2022 to combine humanitarian service with measurable, practical development.
+                </p>
+                <blockquote class="mt-3 pl-4 border-l-2 border-[var(--vhay-gold)] italic text-xs sm:text-sm text-[var(--vhay-ink)]">
+                  “People should not only receive help; they should also acquire the capacity to improve their lives and help others.”
+                </blockquote>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-widest text-[var(--vhay-muted)] mb-3">Our Eight Core Values</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div class="p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><div class="text-xs font-bold">Integrity</div><div class="text-[11px] text-[var(--vhay-muted)] mt-0.5">Honesty &amp; transparency</div></div>
+                  <div class="p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><div class="text-xs font-bold">Accountability</div><div class="text-[11px] text-[var(--vhay-muted)] mt-0.5">Responsible stewardship</div></div>
+                  <div class="p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><div class="text-xs font-bold">Empowerment</div><div class="text-[11px] text-[var(--vhay-muted)] mt-0.5">Tools &amp; self-reliance</div></div>
+                  <div class="p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><div class="text-xs font-bold">Service</div><div class="text-[11px] text-[var(--vhay-muted)] mt-0.5">Compassionate action</div></div>
+                  <div class="p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><div class="text-xs font-bold">Equality</div><div class="text-[11px] text-[var(--vhay-muted)] mt-0.5">Access regardless of background</div></div>
+                  <div class="p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><div class="text-xs font-bold">Innovation</div><div class="text-[11px] text-[var(--vhay-muted)] mt-0.5">Practical new solutions</div></div>
+                  <div class="p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><div class="text-xs font-bold">Sustainability</div><div class="text-[11px] text-[var(--vhay-muted)] mt-0.5">Lasting community impact</div></div>
+                  <div class="p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"><div class="text-xs font-bold">Unity</div><div class="text-[11px] text-[var(--vhay-muted)] mt-0.5">Collective responsibility</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 8: DOCUMENTED MEDIA & VIDEOS (Loaded with school_fees_paid.mp4 & award_given.mp4!) -->
+        <section id="media" class="reveal-section px-4 sm:px-8 py-14 bg-[var(--vhay-ivory)] border-b border-[var(--vhay-border)]">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">Documented Proof &amp; Stories</div>
+              <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--vhay-ink)]">Original Field Videos &amp; Documentary Archive</h2>
+            </div>
+            <span class="text-xs text-[var(--vhay-muted)]">Original VHAY footage — never stock substitutes for real impact</span>
+          </div>
+
+          <div class="prog-grid grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="rounded-2xl bg-white border border-[var(--vhay-border)] overflow-hidden shadow-xs">
+              <div class="relative aspect-video bg-[#171411]">
+                <span class="media-badge-pill absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded bg-[#B6812E] text-[#171411] text-[10px] font-bold">MEDIA-12 • v_hero_video.mp4</span>
+                <video src="../media/videos/v_hero_video.mp4" controls muted playsinline class="w-full h-full object-cover"></video>
+              </div>
+              <div class="p-4">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--vhay-gold)]">Our Story</div>
+                <h3 class="font-serif-editorial text-base font-bold mt-0.5">VHAY Impact Overview Reel</h3>
+                <p class="text-xs text-[var(--vhay-muted)] mt-1">Highlights from youth empowerment, skills acquisition, and community outreach.</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-[var(--vhay-border)] overflow-hidden shadow-xs">
+              <div class="relative aspect-video bg-[#171411]">
+                <span class="media-badge-pill absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded bg-[#B6812E] text-[#171411] text-[10px] font-bold">MEDIA-13 • school_fees_paid.mp4</span>
+                <video src="../media/videos/school_fees_paid.mp4" controls muted playsinline class="w-full h-full object-cover"></video>
+              </div>
+              <div class="p-4">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--vhay-gold)]">Education Support</div>
+                <h3 class="font-serif-editorial text-base font-bold mt-0.5">School Fees &amp; Scholarship Intervention</h3>
+                <p class="text-xs text-[var(--vhay-muted)] mt-1">Direct financial relief keeping disadvantaged students enrolled and learning.</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-[var(--vhay-border)] overflow-hidden shadow-xs">
+              <div class="relative aspect-video bg-[#171411]">
+                <span class="media-badge-pill absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded bg-[#B6812E] text-[#171411] text-[10px] font-bold">MEDIA-14 • award_given.mp4</span>
+                <video src="../media/videos/award_given.mp4" controls muted playsinline class="w-full h-full object-cover"></video>
+              </div>
+              <div class="p-4">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--vhay-gold)]">Recognition &amp; Leadership</div>
+                <h3 class="font-serif-editorial text-base font-bold mt-0.5">Community Recognition &amp; Awards</h3>
+                <p class="text-xs text-[var(--vhay-muted)] mt-1">Documented milestones celebrating community transformation and youth leadership.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 9: JOIN THE MOVEMENT CTA -->
+        <section class="reveal-section px-4 sm:px-8 py-14 bg-white">
+          <div class="rounded-2xl bg-gradient-to-br from-[#171411] via-[#241E17] to-[#171411] text-[#FAF7F2] p-6 sm:p-10 border border-[#383128]">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div class="max-w-2xl">
+                <div class="text-xs font-bold uppercase tracking-widest text-[#F3D191] mb-2">Join the Movement</div>
+                <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold">Together, We Can Build a Better Africa.</h2>
+                <p class="text-xs sm:text-sm text-[#CEC5B9] mt-2 leading-relaxed">
+                  One opportunity can change a life. Explore our dedicated Get Involved hub to volunteer, sponsor a scholar, donate tools, or partner institutionally.
+                </p>
+              </div>
+              <button onclick="switchPage('involved')" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-[#B6812E] text-[#171411] hover:bg-[#D4A14D] transition shrink-0">
+                Open Get Involved Page →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-7">
+              <button onclick="switchPage('involved', 'volunteer')" class="text-left p-4 rounded-xl bg-[#27221C] border border-[#3D352B] hover:border-[#D4A14D] transition">
+                <div class="text-sm font-bold text-[#F3D191]">Become a Volunteer</div>
+                <p class="text-xs text-[#CEC5B9] mt-1">Medical professionals, mentors, trainers &amp; field coordinators.</p>
+              </button>
+              <button onclick="switchPage('involved', 'scholar')" class="text-left p-4 rounded-xl bg-[#27221C] border border-[#3D352B] hover:border-[#D4A14D] transition">
+                <div class="text-sm font-bold text-[#F3D191]">Sponsor a Scholar</div>
+                <p class="text-xs text-[#CEC5B9] mt-1">Keep disadvantaged children in school with tuition &amp; books.</p>
+              </button>
+              <button onclick="switchPage('involved', 'equipment')" class="text-left p-4 rounded-xl bg-[#27221C] border border-[#3D352B] hover:border-[#D4A14D] transition">
+                <div class="text-sm font-bold text-[#F3D191]">Donate Equipment</div>
+                <p class="text-xs text-[#CEC5B9] mt-1">Laptops, sewing machines, baking &amp; shoemaking starter kits.</p>
+              </button>
+              <button onclick="switchPage('involved', 'partner')" class="text-left p-4 rounded-xl bg-[#27221C] border border-[#3D352B] hover:border-[#D4A14D] transition">
+                <div class="text-sm font-bold text-[#F3D191]">Institutional Partner</div>
+                <p class="text-xs text-[#CEC5B9] mt-1">NGOs, corporates, agencies &amp; foundations co-funding programmes.</p>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- ========================================================= -->
+      <!-- PAGE 2: GET INVOLVED SUB-PAGE (NEW!)                      -->
+      <!-- ========================================================= -->
+      <main id="page-involved" class="hidden">
+        <!-- Sub-page Hero -->
+        <section class="px-4 sm:px-8 py-12 bg-gradient-to-b from-[#171411] to-[#231D16] text-[#FAF7F2]">
+          <div class="max-w-3xl space-y-3">
+            <div class="text-xs font-medium text-[#B8AFA3]">
+              <button onclick="switchPage('home')" class="hover:text-[#F3D191] underline">Home</button>
+              <span class="mx-2">/</span>
+              <span class="text-[#F3D191]">Get Involved</span>
+            </div>
+            <h1 class="font-serif-editorial text-3xl sm:text-4xl font-bold leading-tight">
+              Turn Compassion Into <span class="text-[#D4A14D]">Lasting Capacity.</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-[#CEC5B9] leading-relaxed">
+              Africa’s transformation requires collective responsibility. Choose how you want to participate — every contribution is documented and directed to verified beneficiaries.
+            </p>
+          </div>
+        </section>
+
+        <!-- 4 Interactive Action Pathways -->
+        <section class="px-4 sm:px-8 py-10 bg-[var(--vhay-ivory)] border-b border-[var(--vhay-border)]">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-8" id="involved-tabs"></div>
+
+          <div class="split-2col grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Interactive Action Form / Configurator -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-[var(--vhay-border)] shadow-sm" id="involved-panel"></div>
+
+            <!-- Right Column: Proof & Accountability Box -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="rounded-2xl bg-white p-5 border border-[var(--vhay-border)] shadow-xs space-y-3">
+                <div class="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)]">Live Impact Proof</div>
+                <div class="relative aspect-video rounded-xl overflow-hidden bg-[#171411]">
+                  <video src="../media/videos/school_fees_paid.mp4" controls muted playsinline class="w-full h-full object-cover"></video>
+                </div>
+                <p class="text-xs text-[var(--vhay-muted)] leading-relaxed">
+                  Recent VHAY intervention: Direct school fee settlement and learning material support ensuring students stay in class.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-[#171411] text-[#FAF7F2] p-5 border border-[#2E2923] space-y-2.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#F3D191]">Accountability &amp; Stewardship</div>
+                <ul class="space-y-1.5 text-xs text-[#CEC5B9]">
+                  <li>• Every donation &amp; equipment batch is logged in VHAY’s beneficiary register.</li>
+                  <li>• Completed interventions include photo/video documentation &amp; post-training follow-up.</li>
+                  <li>• Institutional partners receive programme impact &amp; expenditure summaries.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ========================================================= -->
+      <!-- STANDARD INTERNATIONAL NGO FOOTER (UPGRADED!)             -->
+      <!-- ========================================================= -->
+      <footer class="bg-[#12100E] text-[#CEC5B9] border-t border-[#2E2923]">
+        <!-- Zone 1: Newsletter & Field Dispatch Bar -->
+        <div class="px-4 sm:px-8 py-7 border-b border-[#26211B] bg-[#171411]">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest text-[#F3D191]">Field Dispatches &amp; Impact Reports</div>
+              <p class="text-xs sm:text-sm text-[#E5DDD0] mt-1">Stay updated on VHAY skills cohorts, medical outreaches, and Ebonyi community reports.</p>
+            </div>
+            <form onsubmit="event.preventDefault(); document.getElementById('newsletter-msg').classList.remove('hidden');" class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+              <input type="email" required placeholder="Enter your email address" class="px-3.5 py-2.5 rounded-lg bg-[#24201B] border border-[#383128] text-xs text-white placeholder-[#8D8478] focus:outline-none focus:border-[#B6812E] sm:w-64" />
+              <button type="submit" class="px-4 py-2.5 rounded-lg bg-[#B6812E] text-[#171411] text-xs font-bold hover:bg-[#D4A14D] transition whitespace-nowrap">
+                Subscribe
+              </button>
+            </form>
+          </div>
+          <div id="newsletter-msg" class="hidden mt-2 text-xs text-[#8FC5A9]">✓ Prototype preview: Subscribed to VHAY field dispatches.</div>
+        </div>
+
+        <!-- Zone 2: 4-Column Institutional Directory -->
+        <div class="px-4 sm:px-8 py-10">
+          <div class="footer-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
+            <!-- Col 1: Brand Identity (Dark Logo + Taglines) -->
+            <div class="lg:col-span-4 space-y-3">
+              <div class="flex items-center gap-3">
+                <img src="../media/brand/vhay-logo-dark.jpg" alt="VHAY Dark Logo" class="w-12 h-12 rounded-lg object-contain bg-black border border-[#2E2923] p-0.5 shrink-0" />
+                <div>
+                  <div class="font-serif-editorial text-sm font-bold text-[#FAF7F2]">Valorous Hope for African Youths</div>
+                  <div class="text-[11px] text-[#F3D191]">Pan-African Non-Profit • Est. July 2022</div>
+                </div>
+              </div>
+              <p class="text-xs text-[#B8AFA3] leading-relaxed">
+                Building Hope. Inspiring Generations. Preserving Legacies.<br />
+                <span class="italic text-[#D4A14D]">Motto: Restoring Hope, Raising Leaders, Rebuilding Africa.</span>
+              </p>
+              <!-- Social Icons -->
+              <div class="flex items-center gap-2 pt-1">
+                <a href="#footer" aria-label="Facebook" class="w-8 h-8 rounded-lg bg-[#1E1A16] border border-[#2E2923] flex items-center justify-center text-xs hover:border-[#B6812E] hover:text-[#F3D191] transition">f</a>
+                <a href="#footer" aria-label="Instagram" class="w-8 h-8 rounded-lg bg-[#1E1A16] border border-[#2E2923] flex items-center justify-center text-xs hover:border-[#B6812E] hover:text-[#F3D191] transition">ig</a>
+                <a href="#footer" aria-label="X / Twitter" class="w-8 h-8 rounded-lg bg-[#1E1A16] border border-[#2E2923] flex items-center justify-center text-xs hover:border-[#B6812E] hover:text-[#F3D191] transition">X</a>
+                <a href="#footer" aria-label="YouTube" class="w-8 h-8 rounded-lg bg-[#1E1A16] border border-[#2E2923] flex items-center justify-center text-xs hover:border-[#B6812E] hover:text-[#F3D191] transition">▶</a>
+                <a href="#footer" aria-label="LinkedIn" class="w-8 h-8 rounded-lg bg-[#1E1A16] border border-[#2E2923] flex items-center justify-center text-xs hover:border-[#B6812E] hover:text-[#F3D191] transition">in</a>
+              </div>
+            </div>
+
+            <!-- Col 2: Who We Are -->
+            <div class="lg:col-span-2 space-y-2.5 text-xs">
+              <div class="font-bold uppercase tracking-wider text-[#FAF7F2]">Who We Are</div>
+              <ul class="space-y-2 text-[#B8AFA3]">
+                <li><a href="#about" onclick="goHomeSection('about')" class="hover:text-[#F3D191] transition">About VHAY</a></li>
+                <li><a href="#about" onclick="goHomeSection('about')" class="hover:text-[#F3D191] transition">Vision &amp; Mission</a></li>
+                <li><a href="#founder" onclick="goHomeSection('founder')" class="hover:text-[#F3D191] transition">Founder &amp; Leadership</a></li>
+                <li><a href="#founder" onclick="goHomeSection('founder')" class="hover:text-[#F3D191] transition">Eight Core Values</a></li>
+                <li><a href="#ebonyi" onclick="goHomeSection('ebonyi')" class="hover:text-[#F3D191] transition">Accountability &amp; Audit</a></li>
+              </ul>
+            </div>
+
+            <!-- Col 3: Programmes & Research -->
+            <div class="lg:col-span-3 space-y-2.5 text-xs">
+              <div class="font-bold uppercase tracking-wider text-[#FAF7F2]">Our Work &amp; Research</div>
+              <ul class="space-y-2 text-[#B8AFA3]">
+                <li><a href="#agenda" onclick="goHomeSection('agenda')" class="hover:text-[#F3D191] transition">Seven-Point Agenda</a></li>
+                <li><a href="#programmes" onclick="goHomeSection('programmes')" class="hover:text-[#F3D191] transition">Skills &amp; Equipment Support</a></li>
+                <li><a href="#programmes" onclick="goHomeSection('programmes')" class="hover:text-[#F3D191] transition">Scholarships &amp; Medical Outreach</a></li>
+                <li><a href="#ebonyi" onclick="goHomeSection('ebonyi')" class="hover:text-[#F3D191] transition">Ebonyi 13-LGA Needs Assessment</a></li>
+                <li><a href="#media" onclick="goHomeSection('media')" class="hover:text-[#F3D191] transition">Media &amp; Video Archive</a></li>
+              </ul>
+            </div>
+
+            <!-- Col 4: Take Action & Contact -->
+            <div class="lg:col-span-3 space-y-2.5 text-xs">
+              <div class="font-bold uppercase tracking-wider text-[#FAF7F2]">Take Action &amp; Contact</div>
+              <ul class="space-y-2 text-[#B8AFA3]">
+                <li><button onclick="switchPage('involved', 'volunteer')" class="hover:text-[#F3D191] transition">Become a Volunteer</button></li>
+                <li><button onclick="switchPage('involved', 'scholar')" class="hover:text-[#F3D191] transition">Sponsor a Scholar</button></li>
+                <li><button onclick="switchPage('involved', 'equipment')" class="hover:text-[#F3D191] transition">Donate Productive Equipment</button></li>
+                <li><button onclick="switchPage('involved', 'partner')" class="hover:text-[#F3D191] transition">Institutional Partnerships</button></li>
+              </ul>
+              <div class="pt-2 border-t border-[#26211B] text-[11px] text-[#9E9589] space-y-1">
+                <div><strong class="text-[#E5DDD0]">Official Email:</strong> contact@valoroushopeforafrica.org (confirm)</div>
+                <div><strong class="text-[#E5DDD0]">Field Focus:</strong> Ebonyi State, Nigeria &amp; Pan-Africa</div>
+                <div><strong class="text-[#E5DDD0]">Governance:</strong> Non-Profit Registration Ready (CAC Slot)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zone 3: Legal, Safeguarding & Compliance Bottom Bar -->
+        <div class="px-4 sm:px-8 py-4 bg-[#0D0B0A] border-t border-[#241F1A] text-[11px] text-[#8D8478] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <div>© 2026 Valorous Hope for African Youths (VHAY). All rights reserved.</div>
+          <div class="flex flex-wrap gap-4">
+            <span>Privacy Policy</span>
+            <span>Child &amp; Youth Safeguarding</span>
+            <span>Financial Transparency</span>
+            <span>Terms of Use</span>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- STUDIO VIEW: 9-PAGE SITEMAP                               -->
+  <!-- ========================================================= -->
+  <section id="view-architecture" class="hidden max-w-6xl mx-auto px-4 py-8 text-[#FAF7F2]">
+    <div class="mb-6">
+      <h2 class="font-serif-editorial text-2xl font-bold">Recommended 9-Page Next.js App Router Architecture</h2>
+      <p class="text-xs sm:text-sm text-[#B8AFA3] mt-1">All 9 pages mapped for our Next.js build once this UI/UX prototype is approved.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="sitemap-grid"></div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- STUDIO VIEW: DESIGN SYSTEM & MOTION SPEC                  -->
+  <!-- ========================================================= -->
+  <section id="view-motion" class="hidden max-w-6xl mx-auto px-4 py-8 text-[#FAF7F2] space-y-6">
+    <div>
+      <h2 class="font-serif-editorial text-2xl font-bold">Visual Design System &amp; Section Motion Choreography</h2>
+      <p class="text-xs sm:text-sm text-[#B8AFA3] mt-1">Colors extracted from VHAY brand graphics; motion spec engineered for Framer Motion in Next.js.</p>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+      <div class="p-3 rounded-xl bg-[#1D1A16] border border-[#2E2923]"><div class="h-12 rounded-lg bg-[#B6812E] mb-2"></div><div class="text-xs font-bold">Brand Gold</div><div class="text-[11px] font-mono text-[#B8AFA3]">#B6812E</div></div>
+      <div class="p-3 rounded-xl bg-[#1D1A16] border border-[#2E2923]"><div class="h-12 rounded-lg bg-[#FAF7F2] mb-2"></div><div class="text-xs font-bold">Warm Ivory</div><div class="text-[11px] font-mono text-[#B8AFA3]">#FAF7F2</div></div>
+      <div class="p-3 rounded-xl bg-[#1D1A16] border border-[#2E2923]"><div class="h-12 rounded-lg bg-[#171411] border border-[#383128] mb-2"></div><div class="text-xs font-bold">Obsidian Ink</div><div class="text-[11px] font-mono text-[#B8AFA3]">#171411</div></div>
+      <div class="p-3 rounded-xl bg-[#1D1A16] border border-[#2E2923]"><div class="h-12 rounded-lg bg-[#1E4D3B] mb-2"></div><div class="text-xs font-bold">Eco Forest</div><div class="text-[11px] font-mono text-[#B8AFA3]">#1E4D3B</div></div>
+      <div class="p-3 rounded-xl bg-[#1D1A16] border border-[#2E2923]"><div class="h-12 rounded-lg bg-[#9E3B2E] mb-2"></div><div class="text-xs font-bold">Health Terracotta</div><div class="text-[11px] font-mono text-[#B8AFA3]">#9E3B2E</div></div>
+    </div>
+    <div class="rounded-2xl bg-[#1D1A16] border border-[#2E2923] overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-[#2E2923] text-xs font-bold uppercase tracking-wider text-[#F3D191]">Per-Section Animation Blueprint (Next.js + Framer Motion)</div>
+      <div class="divide-y divide-[#2E2923] text-xs">
+        <div class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-2"><strong>1. Mobile Header + Drawer</strong><span class="text-[#CEC5B9]">Full org name visible; CTAs move to slide-down drawer</span><span class="text-[#B8AFA3]">AnimatePresence height/opacity drawer</span></div>
+        <div class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-2"><strong>2. Hero + Video Reel</strong><span class="text-[#CEC5B9]">Staggered vertical rise (80ms delay)</span><span class="text-[#B8AFA3]">Floating Ebonyi 13-LGA badge</span></div>
+        <div class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-2"><strong>3. Impact Counters</strong><span class="text-[#CEC5B9]">Scroll-triggered number count-up (once)</span><span class="text-[#B8AFA3]">Data transparency toggle pill</span></div>
+        <div class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-2"><strong>4. 7-Point Agenda</strong><span class="text-[#CEC5B9]">Mobile: Vertical Accordion Cards • Desktop: Split Rail</span><span class="text-[#B8AFA3]">Smooth expand/crossfade transitions</span></div>
+        <div class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-2"><strong>5. Get Involved Hub</strong><span class="text-[#CEC5B9]">4-tab interactive pledge &amp; volunteer configurator</span><span class="text-[#B8AFA3]">Instant validation + stewardship proof</span></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const statsData = {
+      verified: {
+        items: [
+          { target: 500, suffix: "+", label: "People Empowered" },
+          { target: 28, suffix: "", label: "Nigerian States" },
+          { target: 12, suffix: "", label: "African Countries" },
+          { target: 13, suffix: "", label: "Ebonyi LGAs" },
+          { target: 70, suffix: "+", label: "Communities" },
+          { target: 2022, suffix: "", label: "Year Founded" }
+        ],
+        note: "Displaying figures from the documented February 2026 OHAFIATV organisational profile (500+ empowered, 28 Nigerian states, 12 African countries, 13 Ebonyi LGAs, 70+ communities)."
+      },
+      web: {
+        items: [
+          { target: 1000, suffix: "+", label: "Youths Empowered" },
+          { target: 14, suffix: "+", label: "Countries Reached" },
+          { target: 20, suffix: "+", label: "Skills Programmes" },
+          { target: 50, suffix: "+", label: "Community Partners" },
+          { target: 13, suffix: "", label: "Ebonyi LGAs" },
+          { target: 2022, suffix: "", label: "Year Founded" }
+        ],
+        note: "Previewing figures currently shown on the indexed VHAY website (1,000+ youths, 14+ countries, 20+ skills programmes, 50+ partners) pending audit verification."
+      }
+    };
+
+    const agendaPillars = [
+      { num: "01", title: "Youth Empowerment & Skills Acquisition", media: "MEDIA-04 (Need Photo)", summary: "Equipping young people with practical vocational & digital trades alongside production equipment.", interventions: ["Free vocational & digital skills training", "Tailoring, fashion design, baking & shoemaking", "Computer & digital literacy", "Distribution of startup equipment & mentorship"], solves: "Youth unemployment, lack of practical skills, and zero startup capital.", benefit: "Self-employment, income generation, and financial independence." },
+      { num: "02", title: "Education & Scholarship Support", media: "MEDIA-05 (Loaded: education-school-support-01.jpg)", img: "../media/photos/education-school-support-01.jpg", summary: "Removing financial barriers so capable children from underserved households stay in school.", interventions: ["Scholarships & tuition assistance", "Learning materials & school uniforms", "Support for at-risk & out-of-school children", "Advocacy for quality educational access"], solves: "Financial barriers, educational exclusion, and school dropout risks.", benefit: "Improved attendance, reduced exclusion, and a more educated generation." },
+      { num: "03", title: "Healthcare & Medical Support", media: "MEDIA-06 (Need Ifite Ogwari Photo)", summary: "Delivering free medical outreaches, screenings, and preventive health education.", interventions: ["Free community medical outreaches", "Basic health screenings & consultations", "Preventive healthcare awareness", "Medical support for vulnerable residents"], solves: "Barriers to basic healthcare and delayed medical attention.", benefit: "Early issue detection, health literacy, and healthier communities." },
+      { num: "04", title: "Agricultural Development", media: "MEDIA-07 (Need Photo)", summary: "Promoting agriculture as a modern path to youth employment and food security.", interventions: ["Agricultural sensitisation & awareness", "Youth participation in crop & livestock farming", "Sustainable & smart farming training", "Agri-entrepreneurship advocacy"], solves: "Low youth participation in agriculture and community food insecurity.", benefit: "Higher food production potential and rural economic resilience." },
+      { num: "05", title: "Environmental Sustainability", media: "MEDIA-08 (Need Photo)", summary: "Encouraging clean communities, responsible waste disposal, and climate stewardship.", interventions: ["Environmental education & awareness", "Community sanitation campaigns", "Responsible waste management advocacy", "Youth-led environmental protection drives"], solves: "Environmental degradation and poor sanitation awareness.", benefit: "Cleaner surroundings and stronger environmental responsibility." },
+      { num: "06", title: "Entrepreneurship & Economic Development", media: "MEDIA-09 (Need Photo)", summary: "Moving youths from dependency to productivity through enterprise training and tools.", interventions: ["Business development & financial literacy", "Startup equipment for selected beneficiaries", "Small business mentorship", "Local enterprise & innovation support"], solves: "Limited business knowledge and lack of productive enterprise assets.", benefit: "New local businesses, household income growth, and GDP contribution." },
+      { num: "07", title: "Leadership & Community Transformation", media: "MEDIA-10 (Need Photo)", summary: "Raising value-driven young leaders grounded in integrity, civic duty, and peacebuilding.", interventions: ["Leadership development & mentorship", "Civic education & governance participation", "Peacebuilding & community dialogue", "Encompasses Social Justice & Rehabilitation"], solves: "Inadequate youth representation and weak civic participation.", benefit: "Accountable governance, peaceful coexistence, and active citizens." }
+    ];
+
+    const ebonyiChallenges = [
+      { id: "water", label: "Clean Water", finding: "Multiple rural communities face acute difficulty accessing reliable, safe water — directly impacting hygiene, sanitation, and public health.", response: "Partner with development agencies for borehole/clean water interventions and hygiene education." },
+      { id: "schools", label: "School Infrastructure", finding: "Several schools visited lack adequate classrooms, perimeter fencing, functional sanitation, and safe learning environments.", response: "Combine scholarship support with targeted school facility advocacy and learning resource drops." },
+      { id: "health", label: "Rural Healthcare", finding: "Rural settlements experience severe distance and cost barriers when seeking essential consultations and preventive screening.", response: "Deploy volunteer medical teams for free rural medical outreaches and early screening." },
+      { id: "infra", label: "Electricity & Services", finding: "In Akaeze (Ivo LGA), electricity infrastructure was documented as non-functional for over a decade, stalling local enterprise.", response: "Advocate for basic infrastructure restoration and equip youths with resilient trade models." },
+      { id: "jobs", label: "Youth Economic Access", finding: "Young people across the 70+ communities urgently need practical skills, agricultural pathways, and startup equipment.", response: "Scale VHAY’s Training + Tools vocational empowerment and agri-enterprise cohorts." }
+    ];
+
+    const involvedModes = [
+      { id: "volunteer", label: "Become a Volunteer", title: "Volunteer Your Skills & Time", desc: "Join VHAY’s field teams across Nigeria and Africa as a vocational instructor, medical professional, researcher, or youth mentor.", fields: ["Skills / Vocational Trainer", "Medical Outreach Volunteer", "Field Needs Researcher", "Youth & Business Mentor"], cta: "Submit Volunteer Application" },
+      { id: "scholar", label: "Sponsor a Scholar", title: "Keep a Disadvantaged Child in School", desc: "Fund school fees, uniforms, and learning kits so children from financially challenged homes never abandon their education.", fields: ["School Books & Uniform Kit", "One-Term Tuition Support", "Full Academic Year Scholarship", "Vocational Cohort Seat"], cta: "Pledge Scholarship Support" },
+      { id: "equipment", label: "Donate Equipment", title: "Provide Productive Startup Tools", desc: "Bridge the gap between training and income by donating or funding practical production equipment for graduates.", fields: ["Laptop for Digital Skills", "Sewing Machine (Tailoring)", "Shoemaking & Leather Kit", "Baking Oven / Beauty Kit"], cta: "Pledge Equipment Unit" },
+      { id: "partner", label: "Partner / Fund", title: "Institutional Partnership & Outreach Funding", desc: "Collaborate with VHAY as a corporate sponsor, foundation, NGO, or government agency to scale documented community programmes.", fields: ["Sponsor a Free Medical Outreach", "Co-Fund Ebonyi Water / School Project", "Corporate CSR Skills Cohort", "Technical / Advisory Partnership"], cta: "Request Partnership Brief" }
+    ];
+
+    const sitemapPages = [
+      { num: "01", route: "/", name: "Home", desc: "Hero video, verified impact strip, vision/mission, 7-point agenda, Ebonyi spotlight, founder & CTAs." },
+      { num: "02", route: "/about", name: "About Us", desc: "VHAY story (est. July 2022), philosophy, Akuma Shedrack profile & 8 core values." },
+      { num: "03", route: "/agenda", name: "Seven-Point Agenda", desc: "Interactive deep dive into all 7 pillars + Five Aims of VHAY." },
+      { num: "04", route: "/programmes", name: "Our Programmes", desc: "Vocational & digital skills, equipment distribution, scholarships, Ifite Ogwari outreach & agriculture." },
+      { num: "05", route: "/impact", name: "Our Impact", desc: "Verified reach metrics, Oct 2025 Ebonyi 13-LGA assessment, Akaeze study & accountability." },
+      { num: "06", route: "/media", name: "Media & Gallery", desc: "Original photo albums & 7 documentary video categories." },
+      { num: "07", route: "/partnerships", name: "Partnerships", desc: "Institutional collaboration tiers, equipment/grant sponsorship & partner inquiry." },
+      { num: "08", route: "/get-involved", name: "Get Involved", desc: "Volunteer signup, scholar sponsorship, equipment donation & outreach funding." },
+      { num: "09", route: "/contact", name: "Contact Us", desc: "Official phone/email, social channels, CAC trust details & structured enquiry form." }
+    ];
+
+    // --- RENDER STATS ---
+    function setStatsMode(mode) {
+      document.getElementById("stats-btn-verified").className = mode === "verified" ? "px-3 py-1.5 rounded-md font-semibold bg-[#171411] text-white transition" : "px-3 py-1.5 rounded-md font-medium text-[#5C5349] hover:text-[#171411] transition";
+      document.getElementById("stats-btn-web").className = mode === "web" ? "px-3 py-1.5 rounded-md font-semibold bg-[#171411] text-white transition" : "px-3 py-1.5 rounded-md font-medium text-[#5C5349] hover:text-[#171411] transition";
+      const data = statsData[mode];
+      document.getElementById("stats-grid").innerHTML = data.items.map(item => `
+        <div class="p-4 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)] text-center">
+          <div class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--vhay-ink)] tabular-nums">
+            <span class="counter-val" data-target="${item.target}">0</span><span class="text-[var(--vhay-gold)]">${item.suffix}</span>
+          </div>
+          <div class="text-xs font-medium text-[var(--vhay-muted)] mt-1">${item.label}</div>
+        </div>
+      `).join("");
+      document.getElementById("stats-footnote-text").textContent = data.note;
+      animateCounters();
+    }
+
+    function animateCounters() {
+      document.querySelectorAll(".counter-val").forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        const start = performance.now();
+        function step(now) {
+          const p = Math.min((now - start) / 850, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString();
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // --- RENDER 7-POINT AGENDA (VERTICAL MOBILE ACCORDION + DESKTOP SPLIT) ---
+    let activeAgendaIndex = 0;
+    function renderAgenda() {
+      // Mobile Vertical Accordion
+      document.getElementById("agenda-accordion-mobile").innerHTML = agendaPillars.map((p, i) => {
+        const open = i === activeAgendaIndex;
+        return `
+          <div class="rounded-xl border transition ${open ? 'border-[var(--vhay-gold)] bg-[var(--vhay-ivory)] shadow-sm' : 'border-[var(--vhay-border)] bg-white'}">
+            <button onclick="selectAgenda(${i})" class="w-full text-left px-4 py-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center font-serif-editorial font-bold text-xs shrink-0 ${open ? 'bg-[#171411] text-[#F3D191]' : 'bg-[var(--vhay-gold-soft)] text-[var(--vhay-gold)]'}">${p.num}</span>
+                <span class="text-sm font-semibold text-[var(--vhay-ink)] leading-snug">${p.title}</span>
+              </div>
+              <span class="text-sm font-bold text-[var(--vhay-gold)] shrink-0">${open ? '−' : '+'}</span>
+            </button>
+            ${open ? `
+              <div class="agenda-panel-enter px-4 pb-4 pt-1 space-y-3 border-t border-[var(--vhay-border)]">
+                <p class="text-xs text-[var(--vhay-muted)] leading-relaxed">${p.summary}</p>
+                ${p.img ? `<img src="${p.img}" alt="${p.title}" class="w-full h-40 object-cover object-top rounded-lg border border-[var(--vhay-border)]" />` : `<div class="media-badge-pill inline-block px-2 py-0.5 rounded bg-[#171411] text-[#F3D191] text-[10px] font-bold">${p.media}</div>`}
+                <div class="p-3 rounded-lg bg-white border border-[var(--vhay-border)]">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--vhay-gold)] mb-1.5">Key Interventions</div>
+                  <ul class="space-y-1 text-xs text-[var(--vhay-ink)]">
+                    ${p.interventions.map(item => `<li>• ${item}</li>`).join("")}
+                  </ul>
+                </div>
+                <div class="grid grid-cols-1 gap-2 text-xs">
+                  <div class="p-3 rounded-lg bg-white border border-[var(--vhay-border)]"><strong class="text-[var(--vhay-terracotta)]">Solves:</strong> ${p.solves}</div>
+                  <div class="p-3 rounded-lg bg-white border border-[var(--vhay-border)]"><strong class="text-[var(--vhay-forest)]">Outcome:</strong> ${p.benefit}</div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+
+      // Desktop Vertical Rail
+      document.getElementById("agenda-tabs-desktop").innerHTML = agendaPillars.map((p, i) => {
+        const active = i === activeAgendaIndex;
+        return `
+          <button onclick="selectAgenda(${i})" class="text-left px-4 py-3 rounded-xl border transition flex items-center gap-3 ${active ? 'bg-[#171411] text-white border-[#171411] shadow-sm' : 'bg-[var(--vhay-ivory)] text-[var(--vhay-ink)] border-[var(--vhay-border)] hover:border-[var(--vhay-gold)]'}">
+            <span class="font-serif-editorial font-bold text-sm ${active ? 'text-[#F3D191]' : 'text-[var(--vhay-gold)]'}">${p.num}</span>
+            <span class="text-sm font-semibold">${p.title}</span>
+          </button>
+        `;
+      }).join("");
+
+      const p = agendaPillars[activeAgendaIndex];
+      document.getElementById("agenda-detail-desktop").innerHTML = `
+        <div class="agenda-panel-enter rounded-2xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)] p-7 space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)]">Pillar ${p.num} of 07</span>
+            <span class="media-badge-pill px-2.5 py-1 rounded bg-[#171411] text-[#F3D191] text-[10px] font-bold">${p.media}</span>
+          </div>
+          <div>
+            <h3 class="font-serif-editorial text-2xl font-bold text-[var(--vhay-ink)]">${p.title}</h3>
+            <p class="text-sm text-[var(--vhay-muted)] mt-1.5">${p.summary}</p>
+          </div>
+          ${p.img ? `<img src="${p.img}" alt="${p.title}" class="w-full h-48 object-cover object-top rounded-xl border border-[var(--vhay-border)]" />` : ''}
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl bg-white border border-[var(--vhay-border)]">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--vhay-gold)] mb-2">Key Interventions</div>
+              <ul class="space-y-1.5 text-xs text-[var(--vhay-ink)]">${p.interventions.map(item => `<li>• ${item}</li>`).join("")}</ul>
+            </div>
+            <div class="space-y-3">
+              <div class="p-4 rounded-xl bg-white border border-[var(--vhay-border)]"><div class="text-[11px] font-bold uppercase tracking-wider text-[var(--vhay-terracotta)] mb-1">Challenge Addressed</div><p class="text-xs text-[var(--vhay-muted)]">${p.solves}</p></div>
+              <div class="p-4 rounded-xl bg-white border border-[var(--vhay-border)]"><div class="text-[11px] font-bold uppercase tracking-wider text-[var(--vhay-forest)] mb-1">Expected Impact</div><p class="text-xs text-[var(--vhay-muted)]">${p.benefit}</p></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function selectAgenda(i) { activeAgendaIndex = i; renderAgenda(); }
+
+    // --- RENDER EBONYI ---
+    let activeEbonyiIdx = 0;
+    function renderEbonyi() {
+      document.getElementById("ebonyi-pills").innerHTML = ebonyiChallenges.map((c, i) => `
+        <button onclick="activeEbonyiIdx=${i}; renderEbonyi();" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${i === activeEbonyiIdx ? 'bg-[#B6812E] text-[#171411] border-[#B6812E]' : 'bg-[#221E19] text-[#D4CBC0] border-[#383128] hover:border-[#B6812E]'}">${c.label}</button>
+      `).join("");
+      const c = ebonyiChallenges[activeEbonyiIdx];
+      document.getElementById("ebonyi-card").innerHTML = `
+        <div class="agenda-panel-enter space-y-2.5">
+          <div><div class="text-[11px] font-bold uppercase tracking-wider text-[#F3D191]">Identified Challenge: ${c.label}</div><p class="text-xs sm:text-sm text-[#FAF7F2] mt-1 leading-relaxed">${c.finding}</p></div>
+          <div class="pt-2.5 border-t border-[#383128]"><div class="text-[11px] font-bold uppercase tracking-wider text-[#8FC5A9]">VHAY Planned Response</div><p class="text-xs text-[#CEC5B9] mt-1 leading-relaxed">${c.response}</p></div>
+        </div>
+      `;
+    }
+
+    // --- RENDER GET INVOLVED SUB-PAGE ---
+    let activeInvolvedId = "volunteer";
+    let selectedOptionIdx = 0;
+    function renderInvolved() {
+      document.getElementById("involved-tabs").innerHTML = involvedModes.map(m => `
+        <button onclick="activeInvolvedId='${m.id}'; selectedOptionIdx=0; renderInvolved();" class="px-3.5 py-3 rounded-xl text-xs font-bold border text-left transition ${m.id === activeInvolvedId ? 'bg-[#171411] text-[#F3D191] border-[#171411] shadow-sm' : 'bg-white text-[var(--vhay-ink)] border-[var(--vhay-border)] hover:border-[var(--vhay-gold)]'}">${m.label}</button>
+      `).join("");
+
+      const m = involvedModes.find(x => x.id === activeInvolvedId);
+      document.getElementById("involved-panel").innerHTML = `
+        <div class="agenda-panel-enter space-y-5">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)]">${m.label}</div>
+            <h2 class="font-serif-editorial text-2xl font-bold mt-1">${m.title}</h2>
+            <p class="text-xs sm:text-sm text-[var(--vhay-muted)] mt-1.5 leading-relaxed">${m.desc}</p>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[var(--vhay-ink)] mb-2">1. Select Pathway / Focus Area</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${m.fields.map((f, idx) => `
+                <button type="button" onclick="selectedOptionIdx=${idx}; renderInvolved();" class="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium border transition ${idx === selectedOptionIdx ? 'bg-[var(--vhay-gold-soft)] border-[var(--vhay-gold)] text-[var(--vhay-ink)] font-semibold' : 'bg-[var(--vhay-ivory)] border-[var(--vhay-border)] text-[var(--vhay-muted)]'}">
+                  ${idx === selectedOptionIdx ? '✓ ' : ''}${f}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <form onsubmit="event.preventDefault(); document.getElementById('involved-success').classList.remove('hidden');" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" required placeholder="Full Name / Organisation" class="px-3.5 py-2.5 rounded-xl border border-[var(--vhay-border)] bg-[var(--vhay-ivory)] text-xs focus:outline-none focus:border-[var(--vhay-gold)]" />
+              <input type="email" required placeholder="Email Address" class="px-3.5 py-2.5 rounded-xl border border-[var(--vhay-border)] bg-[var(--vhay-ivory)] text-xs focus:outline-none focus:border-[var(--vhay-gold)]" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="tel" placeholder="Phone / WhatsApp Number" class="px-3.5 py-2.5 rounded-xl border border-[var(--vhay-border)] bg-[var(--vhay-ivory)] text-xs focus:outline-none focus:border-[var(--vhay-gold)]" />
+              <input type="text" placeholder="State / Country" class="px-3.5 py-2.5 rounded-xl border border-[var(--vhay-border)] bg-[var(--vhay-ivory)] text-xs focus:outline-none focus:border-[var(--vhay-gold)]" />
+            </div>
+            <textarea rows="3" placeholder="Share a brief note on how you'd like to support (${m.fields[selectedOptionIdx]})..." class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--vhay-border)] bg-[var(--vhay-ivory)] text-xs focus:outline-none focus:border-[var(--vhay-gold)]"></textarea>
+            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[var(--vhay-gold)] text-[#171411] text-xs sm:text-sm font-bold hover:bg-[#C79138] transition">${m.cta} →</button>
+          </form>
+          <div id="involved-success" class="hidden p-3.5 rounded-xl bg-[#EEF7F1] border border-[#B4DEC2] text-xs text-[#1E4D3B] font-medium">
+            ✓ Prototype submission captured for “${m.fields[selectedOptionIdx]}”. In Next.js, this connects directly to VHAY’s enquiry API &amp; confirmation email.
+          </div>
+        </div>
+      `;
+    }
+
+    // --- NAVIGATION & STUDIO CONTROLS ---
+    function switchPage(view, involvedTab) {
+      const showShell = (view === "home" || view === "involved");
+      document.getElementById("site-shell-wrap").classList.toggle("hidden", !showShell);
+      document.getElementById("view-architecture").classList.toggle("hidden", view !== "architecture");
+      document.getElementById("view-motion").classList.toggle("hidden", view !== "motion");
+
+      if (showShell) {
+        document.getElementById("page-home").classList.toggle("hidden", view !== "home");
+        document.getElementById("page-involved").classList.toggle("hidden", view !== "involved");
+        if (view === "involved" && involvedTab) {
+          activeInvolvedId = involvedTab;
+          renderInvolved();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      ["home", "involved", "architecture", "motion"].forEach(t => {
+        const el = document.getElementById("tab-" + t);
+        el.className = t === view
+          ? "studio-tab px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap bg-[#B6812E] text-[#171411] transition"
+          : "studio-tab px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap text-[#D4CBC0] hover:bg-[#2A251F] transition";
+      });
+    }
+
+    function goHomeSection(id) {
+      switchPage("home");
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
+    function toggleMobileMenu(force) {
+      const drawer = document.getElementById("mobile-drawer");
+      if (typeof force === "boolean") drawer.classList.toggle("hidden", !force);
+      else drawer.classList.toggle("hidden");
+    }
+
+    let mediaOn = true;
+    function toggleMediaBadges() {
+      mediaOn = !mediaOn;
+      document.body.classList.toggle("media-badge-hidden", !mediaOn);
+      document.getElementById("btn-media-toggle").textContent = mediaOn ? "Media Slots: ON" : "Media Slots: OFF";
+    }
+
+    let mobileMode = false;
+    function toggleViewport() {
+      mobileMode = !mobileMode;
+      document.getElementById("website-canvas").classList.toggle("mobile-preview", mobileMode);
+      document.getElementById("btn-viewport").textContent = mobileMode ? "Mobile (400px)" : "Desktop View";
+    }
+
+    function setupScrollObserver() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("is-visible"); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".reveal-section").forEach(s => obs.observe(s));
+    }
+
+    function replayAnimations() {
+      document.querySelectorAll(".reveal-section").forEach(s => s.classList.remove("is-visible"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => {
+        document.querySelectorAll(".reveal-section").forEach(s => {
+          if (s.getBoundingClientRect().top < window.innerHeight * 0.92) s.classList.add("is-visible");
+        });
+        animateCounters();
+      }, 280);
+    }
+
+    // Init
+    setStatsMode("verified");
+    renderAgenda();
+    renderEbonyi();
+    renderInvolved();
+    document.getElementById("sitemap-grid").innerHTML = sitemapPages.map(pg => `
+      <div class="p-5 rounded-2xl bg-[#1D1A16] border border-[#2E2923] space-y-2">
+        <div class="flex items-center justify-between"><span class="text-xs font-bold text-[#F3D191]">PAGE ${pg.num}</span><code class="text-[11px] px-2 py-0.5 rounded bg-[#2A251F] text-[#D4CBC0]">${pg.route}</code></div>
+        <h3 class="font-serif-editorial text-lg font-bold">${pg.name}</h3>
+        <p class="text-xs text-[#B8AFA3] leading-relaxed">${pg.desc}</p>
+      </div>
+    `).join("");
+    setupScrollObserver();
+  </script>
+</body>
+</html>
