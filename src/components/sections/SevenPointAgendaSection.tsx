@@ -5,7 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, ArrowRight } from "lucide-react";
-import { AGENDA_PILLARS, FIVE_AIMS } from "@/data/vhayData";
+import {
+  AGENDA_INTEGRATION_NOTE,
+  AGENDA_PILLARS,
+  FIVE_AIMS,
+} from "@/data/vhayData";
 import { RevealSection } from "@/components/motion/MotionPrimitives";
 
 export function SevenPointAgendaSection({
@@ -92,6 +96,9 @@ export function SevenPointAgendaSection({
                       <div className="px-4 pb-4 pt-2 space-y-3 border-t border-[var(--vhay-border)]">
                         <p className="text-xs text-[var(--vhay-muted)] leading-relaxed">
                           {pillar.summary}
+                        </p>
+                        <p className="text-xs text-[var(--vhay-ink)] leading-relaxed">
+                          {pillar.detail}
                         </p>
                         <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[var(--vhay-border)] bg-[#171411]">
                           <Image
@@ -191,6 +198,9 @@ export function SevenPointAgendaSection({
                     <p className="text-sm text-[var(--vhay-muted)] mt-1.5 leading-relaxed">
                       {activePillar.summary}
                     </p>
+                    <p className="text-xs sm:text-sm text-[var(--vhay-ink)] mt-2 leading-relaxed">
+                      {activePillar.detail}
+                    </p>
                   </div>
 
                   <div className="relative h-80 rounded-xl overflow-hidden border border-[var(--vhay-border)] bg-[#171411]">
@@ -242,6 +252,16 @@ export function SevenPointAgendaSection({
               )}
             </AnimatePresence>
           </div>
+        </div>
+
+        {/* Integrated Approach Note */}
+        <div className="mt-8 rounded-2xl bg-[#171411] text-[#FAF7F2] p-5 sm:p-6 border border-[#2E2923] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-xs sm:text-sm text-[#E5DDD0] leading-relaxed max-w-4xl">
+            {AGENDA_INTEGRATION_NOTE.body}
+          </p>
+          <span className="text-xs font-bold text-[#F3D191] shrink-0 sm:text-right">
+            {AGENDA_INTEGRATION_NOTE.conclusion}
+          </span>
         </div>
 
         {/* Five Aims of VHAY Banner */}

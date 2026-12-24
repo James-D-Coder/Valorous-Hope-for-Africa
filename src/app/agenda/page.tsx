@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { CHALLENGE_RESPONSE_TABLE, DEVELOPMENT_STEPS } from "@/data/vhayData";
 import { PageHero } from "@/components/sections/PageHero";
 import { SevenPointAgendaSection } from "@/components/sections/SevenPointAgendaSection";
+import { SdgAlignmentSection } from "@/components/sections/SdgAlignmentSection";
 import { RevealSection } from "@/components/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
-  title: "Our Seven-Point Agenda",
+  title: "Our Seven-Point Development Agenda",
   description:
-    "Explore VHAY’s Seven-Point Agenda, Five Aims, and five-step development approach transforming youth unemployment, education, healthcare, agriculture, and governance.",
+    "Explore VHAY’s Seven-Point Development Agenda, UN 2030 SDG alignment, systemic solutions, and five-step community development approach.",
 };
 
 export default function AgendaPage() {
@@ -16,11 +17,13 @@ export default function AgendaPage() {
       <PageHero
         breadcrumb="Our Seven-Point Agenda"
         title="Seven Strategic Pillars,"
-        highlight="One Interconnected Mission"
-        description="Because development challenges are interconnected, VHAY’s programmes address individual capability and community infrastructure together."
+        highlight="One Integrated Approach"
+        description="Because development challenges are interconnected, VHAY’s seven pillars complement one another — linking skills, education, healthcare, agriculture, environment, enterprise, and leadership."
       />
 
       <SevenPointAgendaSection showLinkToFullPage={false} />
+
+      <SdgAlignmentSection />
 
       {/* Problems vs Solutions Matrix */}
       <RevealSection className="bg-[var(--vhay-ivory)] border-b border-[var(--vhay-border)] py-14">

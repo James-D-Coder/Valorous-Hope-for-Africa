@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SITE_META } from "@/data/vhayData";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactFormClient } from "@/components/sections/ContactFormClient";
+import { ProtectedEmailAction } from "@/components/ui/ProtectedEmailAction";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -40,21 +41,24 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <strong className="text-[var(--vhay-ink)]">Website:</strong>{" "}
-                  valoroushopeforafrica.org
+                  {SITE_META.domain}
                 </div>
                 <div>
                   <strong className="text-[var(--vhay-ink)]">Operational Focus:</strong>{" "}
-                  Ebonyi State &amp; Nigeria-wide, Pan-African Reach
+                  Ebonyi State &amp; Nigeria-wide, 13 African Countries
                 </div>
+              </div>
+              <div className="pt-3 border-t border-[var(--vhay-border)]">
+                <ProtectedEmailAction variant="button" />
               </div>
             </div>
 
             <div className="bg-[#171411] text-[#FAF7F2] rounded-2xl p-6 border border-[#2E2923] space-y-2.5">
               <div className="text-xs font-bold uppercase tracking-wider text-[#F3D191]">
-                Pre-Launch Verification Checklist
+                Grant &amp; Institutional Verification
               </div>
               <p className="text-xs text-[#CEC5B9] leading-relaxed">
-                Before public launch, insert your final verified official email, phone number, office address, social links, and CAC registration number right into this contact desk and footer.
+                VHAY maintains beneficiary registers, programme reports, equipment distribution logs, and geographical activity records to support transparent institutional partnerships.
               </p>
             </div>
           </div>

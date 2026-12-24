@@ -2,12 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
-  BENEFITS_MATRIX,
+  ABOUT_PARAGRAPHS,
   CORE_VALUES,
+  FUTURE_AMBITION,
   FUTURE_COMMITMENTS,
   PHILOSOPHY_PAIRS,
+  SIGNIFICANCE_CLOSING,
+  SIGNIFICANCE_GROUPS,
+  SIGNIFICANCE_INTRO,
   SITE_META,
-  TARGET_BENEFICIARIES,
+  VHAY_PROMISE,
 } from "@/data/vhayData";
 import { PageHero } from "@/components/sections/PageHero";
 import { RevealSection } from "@/components/motion/MotionPrimitives";
@@ -15,7 +19,7 @@ import { RevealSection } from "@/components/motion/MotionPrimitives";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Valorous Hope for African Youths (VHAY), founded in July 2022 by Akuma Shedrack Chukwuebuka, our vision, mission, philosophy, and core values.",
+    "Organisational overview of Valorous Hope for African Youths (VHAY): our mission, vision, core values, significance to Africa, and future strategic goals.",
 };
 
 export default function AboutPage() {
@@ -23,32 +27,34 @@ export default function AboutPage() {
     <main>
       <PageHero
         breadcrumb="About Us"
-        title="Who We Are &"
-        highlight="Why VHAY Exists"
-        description="Established in July 2022, Valorous Hope for African Youths (VHAY) is a Pan-African non-profit building a generation of young Africans who are active architects of Africa’s transformation."
+        title="About"
+        highlight="Valorous Hope for African Youths"
+        description="A youth-focused, Pan-African nonprofit organisation bridging the gap between potential and opportunity across African communities."
       />
 
-      {/* Story & Philosophy */}
+      {/* Section 1: About the Organisation */}
       <RevealSection className="bg-[var(--vhay-ivory)] border-b border-[var(--vhay-border)] py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-4">
             <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)]">
-              Our Story • Founded {SITE_META.founded}
+              Organisational Profile • Founded {SITE_META.founded}
             </div>
             <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold">
-              Empowering People Beyond Temporary Assistance
+              Empowering Potential Into Sustainable Impact
             </h2>
-            <p className="text-sm text-[var(--vhay-muted)] leading-relaxed">
-              We believe Africa’s greatest resource is its people, particularly its young population. Yet millions of young Africans face barriers to education, employment, entrepreneurship, healthcare, leadership opportunities, and essential community services.
-            </p>
-            <p className="text-sm text-[var(--vhay-muted)] leading-relaxed">
-              VHAY goes beyond providing temporary relief. Through community engagement, needs assessments, partnerships, volunteer participation, and targeted interventions, we equip individuals with the knowledge, practical skills, and productive equipment required to become economically independent and responsible citizens.
-            </p>
+            {ABOUT_PARAGRAPHS.map((para) => (
+              <p
+                key={para}
+                className="text-sm text-[var(--vhay-muted)] leading-relaxed"
+              >
+                {para}
+              </p>
+            ))}
           </div>
 
           <div className="lg:col-span-5 bg-white rounded-2xl p-6 border border-[var(--vhay-border)] space-y-2.5">
             <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-2">
-              Practical Empowerment Model
+              Integrated Empowerment Model
             </div>
             {PHILOSOPHY_PAIRS.map((p) => (
               <div
@@ -64,7 +70,7 @@ export default function AboutPage() {
         </div>
       </RevealSection>
 
-      {/* Vision & Mission */}
+      {/* Section 10: Vision & Mission */}
       <RevealSection
         id="vision-mission"
         className="bg-white border-b border-[var(--vhay-border)] py-14"
@@ -128,13 +134,13 @@ export default function AboutPage() {
               A youth development advocate, environmental advocate, and community-focused leader committed to creating opportunities for disadvantaged people and promoting sustainable development across Africa.
             </p>
             <p className="text-sm text-[var(--vhay-muted)] leading-relaxed">
-              His leadership philosophy rests on service, integrity, transparency, accountability, and the conviction that meaningful development must produce measurable benefits — building people who uplift their families, communities, and continent.
+              Founded in July 2022 and built initially through the personal contributions of the founder, volunteers, and individual supporters, VHAY embodies the principle that leadership is an opportunity to serve with integrity, transparency, and measurable impact.
             </p>
           </div>
         </div>
       </RevealSection>
 
-      {/* Core Values */}
+      {/* Section 6: Core Values */}
       <RevealSection
         id="values"
         className="bg-white border-b border-[var(--vhay-border)] py-14"
@@ -142,11 +148,14 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-7">
             <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)]">
-              Institutional Compass
+              How We Work
             </div>
             <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold mt-1">
-              Our Eight Core Values
+              Our Core Values
             </h2>
+            <p className="text-xs sm:text-sm text-[var(--vhay-muted)] mt-1.5">
+              The foundation of VHAY is not simply what we do, but the principles that guide how we do it.
+            </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CORE_VALUES.map((v) => (
@@ -166,57 +175,69 @@ export default function AboutPage() {
         </div>
       </RevealSection>
 
-      {/* Beneficiaries & Future Commitment */}
-      <RevealSection className="bg-[var(--vhay-ivory)] py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="bg-white rounded-2xl p-6 sm:p-7 border border-[var(--vhay-border)]">
-            <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">
-              Who We Serve
+      {/* Section 7 & 8: Significance to Africa & Future Goals */}
+      <RevealSection className="bg-[var(--vhay-ivory)] border-b border-[var(--vhay-border)] py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border border-[var(--vhay-border)] space-y-4">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">
+                Our Significance to Africa
+              </div>
+              <h3 className="font-serif-editorial text-xl font-bold">
+                Translating Potential Into Progress
+              </h3>
+              <p className="text-xs text-[var(--vhay-muted)] mt-2 leading-relaxed">
+                {SIGNIFICANCE_INTRO}
+              </p>
             </div>
-            <h3 className="font-serif-editorial text-xl font-bold mb-4">
-              Target Beneficiaries &amp; Impact Matrix
-            </h3>
-            <ul className="space-y-2 text-xs text-[var(--vhay-ink)] mb-5">
-              {TARGET_BENEFICIARIES.map((b) => (
-                <li key={b} className="flex items-start gap-2">
-                  <span className="text-[var(--vhay-gold)]">•</span>
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 border-t border-[var(--vhay-border)]">
-              {BENEFITS_MATRIX.map((row) => (
+            <div className="space-y-2.5">
+              {SIGNIFICANCE_GROUPS.map((row) => (
                 <div
                   key={row.group}
-                  className="p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"
+                  className="p-3.5 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"
                 >
-                  <div className="text-xs font-bold">{row.group}</div>
-                  <div className="text-[11px] text-[var(--vhay-muted)] mt-0.5">
+                  <div className="text-xs font-bold text-[var(--vhay-ink)]">
+                    {row.group}
+                  </div>
+                  <div className="text-xs text-[var(--vhay-muted)] mt-0.5 leading-relaxed">
                     {row.benefit}
                   </div>
                 </div>
               ))}
             </div>
+            <p className="text-xs text-[var(--vhay-muted)] pt-2 border-t border-[var(--vhay-border)] leading-relaxed">
+              {SIGNIFICANCE_CLOSING}
+            </p>
           </div>
 
-          <div className="bg-[#171411] text-[#FAF7F2] rounded-2xl p-6 sm:p-7 border border-[#2E2923] flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-[#171411] text-[#FAF7F2] rounded-2xl p-6 sm:p-8 border border-[#2E2923] flex flex-col justify-between space-y-6">
             <div>
               <div className="text-xs font-bold uppercase tracking-widest text-[#F3D191] mb-1">
-                Looking Ahead
+                Strategic Direction
               </div>
-              <h3 className="font-serif-editorial text-xl font-bold mb-4">
-                Our Commitment to the Future
+              <h3 className="font-serif-editorial text-2xl font-bold mb-4">
+                Our Future Goals &amp; Long-Term Priorities
               </h3>
-              <ul className="space-y-2.5 text-xs text-[#CEC5B9]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {FUTURE_COMMITMENTS.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <span className="text-[#D4A14D] font-bold">→</span>
-                    <span>{item}</span>
-                  </li>
+                  <div
+                    key={item.num}
+                    className="p-3.5 rounded-xl bg-[#221E19] border border-[#383128]"
+                  >
+                    <div className="text-xs font-bold text-[#F3D191]">
+                      {item.num}. {item.title}
+                    </div>
+                    <p className="text-[11px] text-[#CEC5B9] mt-1 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
                 ))}
-              </ul>
+              </div>
+              <p className="text-xs text-[#E5DDD0] mt-4 leading-relaxed italic">
+                {FUTURE_AMBITION}
+              </p>
             </div>
-            <div className="mt-6 pt-5 border-t border-[#2E2923]">
+            <div className="pt-4 border-t border-[#2E2923]">
               <Link
                 href="/get-involved"
                 className="inline-block px-5 py-2.5 rounded-xl bg-[#B6812E] text-[#171411] text-xs font-bold hover:bg-[#D4A14D] transition"
@@ -225,6 +246,27 @@ export default function AboutPage() {
               </Link>
             </div>
           </div>
+        </div>
+      </RevealSection>
+
+      {/* Section 11: The VHAY Promise */}
+      <RevealSection className="bg-white py-14">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+          <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)]">
+            The VHAY Promise
+          </div>
+          <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold">
+            Measured by Lives Improved &amp; Communities Strengthened
+          </h2>
+          <div className="space-y-3 text-xs sm:text-sm text-[var(--vhay-muted)] leading-relaxed">
+            {VHAY_PROMISE.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+          <p className="text-xs font-bold text-[var(--vhay-ink)] pt-2">
+            {SITE_META.tagline} •{" "}
+            <span className="text-[var(--vhay-gold)]">{SITE_META.motto}</span>
+          </p>
         </div>
       </RevealSection>
     </main>

@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { PARTNER_CATEGORIES } from "@/data/vhayData";
+import { PARTNER_CATEGORIES, PARTNERSHIP_COPY } from "@/data/vhayData";
 import { PageHero } from "@/components/sections/PageHero";
 import { RevealSection } from "@/components/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Partnerships",
   description:
-    "Partner with Valorous Hope for African Youths (VHAY) to sponsor vocational cohorts, scholarships, free medical outreaches, and community infrastructure.",
+    "Partner with Valorous Hope for African Youths (VHAY) — welcoming grants, technical expertise, research, equipment, mentorship, and programme expansion.",
 };
 
 export default function PartnershipsPage() {
@@ -16,19 +16,19 @@ export default function PartnershipsPage() {
     <main>
       <PageHero
         breadcrumb="Partnerships"
-        title="Collaborate With VHAY for"
-        highlight="Measurable Social Impact"
-        description="Sustainable development cannot be achieved by one organisation alone. We welcome institutions, agencies, corporates, and philanthropists who share our commitment to African youths."
+        title="Our Commitment to"
+        highlight="Partnerships & Support"
+        description={PARTNERSHIP_COPY.intro}
       />
 
       <RevealSection className="bg-[var(--vhay-ivory)] py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 border border-[var(--vhay-border)] space-y-4">
             <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)]">
-              Who We Collaborate With
+              Who We Welcome
             </div>
             <h2 className="font-serif-editorial text-2xl font-bold">
-              Institutional &amp; Sector Partners
+              VHAY Welcomes Partnerships With:
             </h2>
             <ul className="space-y-2.5 text-xs sm:text-sm text-[var(--vhay-ink)]">
               {PARTNER_CATEGORIES.map((cat) => (
@@ -45,18 +45,17 @@ export default function PartnershipsPage() {
           <div className="lg:col-span-6 space-y-6">
             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[var(--vhay-border)] space-y-3">
               <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)]">
-                Why Partner With VHAY?
+                Beyond Financial Contributions
               </div>
               <h2 className="font-serif-editorial text-2xl font-bold">
-                Documented Needs, Identifiable Beneficiaries
+                Responsible Stewardship &amp; Capacity Building
               </h2>
-              <ul className="space-y-2 text-xs sm:text-sm text-[var(--vhay-muted)] leading-relaxed">
-                <li>• Support practical development interventions rooted in field research.</li>
-                <li>• Reach underserved individuals and rural communities directly.</li>
-                <li>• Contribute to measurable social and economic impact.</li>
-                <li>• Sponsor youth entrepreneurship, equipment, and medical outreaches.</li>
-                <li>• Participate in programmes with verified needs and traceable outcomes.</li>
-              </ul>
+              <p className="text-xs sm:text-sm text-[var(--vhay-muted)] leading-relaxed">
+                {PARTNERSHIP_COPY.beyondFinance}
+              </p>
+              <p className="text-xs sm:text-sm text-[var(--vhay-ink)] leading-relaxed pt-2 border-t border-[var(--vhay-border)]">
+                {PARTNERSHIP_COPY.stewardship}
+              </p>
             </div>
 
             <div className="rounded-2xl bg-[#171411] text-[#FAF7F2] p-6 sm:p-8 border border-[#2E2923] space-y-4">
@@ -71,10 +70,10 @@ export default function PartnershipsPage() {
                 />
               </div>
               <h3 className="font-serif-editorial text-xl font-bold text-[#F3D191]">
-                Forms of Partnership We Welcome
+                Collaborate With VHAY
               </h3>
               <p className="text-xs sm:text-sm text-[#CEC5B9] leading-relaxed">
-                Financial grants, vocational equipment donations, technical expertise, clinical volunteers, mentorship, and institutional programme sponsorship.
+                Grants, technical expertise, research, equipment donations, clinical volunteers, mentorship, and programme sponsorship.
               </p>
               <Link
                 href="/get-involved?tab=partner"

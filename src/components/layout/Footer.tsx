@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { SITE_META } from "@/data/vhayData";
+import { ProtectedEmailAction } from "@/components/ui/ProtectedEmailAction";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -91,6 +92,7 @@ export function Footer() {
             </p>
 
             <div className="flex items-center gap-2 pt-1">
+              <ProtectedEmailAction variant="icon" />
               {[
                 { label: "Facebook", badge: "f" },
                 { label: "Instagram", badge: "ig" },
@@ -144,8 +146,9 @@ export function Footer() {
               <li><Link href="/partnerships" className="hover:text-[#F3D191] transition">Institutional Partnerships</Link></li>
               <li><Link href="/contact" className="hover:text-[#F3D191] transition">Contact Official Desk</Link></li>
             </ul>
-            <div className="pt-2.5 border-t border-[#26211B] text-[11px] text-[#9E9589] space-y-1">
-              <div><strong className="text-[#E5DDD0]">Web:</strong> valoroushopeforafrica.org</div>
+            <div className="pt-2.5 border-t border-[#26211B] text-[11px] text-[#9E9589] space-y-1.5">
+              <div><strong className="text-[#E5DDD0]">Web:</strong> {SITE_META.domain}</div>
+              <div><ProtectedEmailAction variant="footer-link" /></div>
               <div><strong className="text-[#E5DDD0]">Field Focus:</strong> Ebonyi State, Nigeria &amp; Pan-Africa</div>
               <div><strong className="text-[#E5DDD0]">Governance:</strong> Non-Profit Accountability Framework</div>
             </div>

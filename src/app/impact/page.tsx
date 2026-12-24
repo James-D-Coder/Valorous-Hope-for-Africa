@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
-import { BENEFITS_MATRIX } from "@/data/vhayData";
+import {
+  REFERENCE_FRAMEWORK,
+  SIGNIFICANCE_GROUPS,
+} from "@/data/vhayData";
 import { PageHero } from "@/components/sections/PageHero";
 import { ImpactStrip } from "@/components/sections/ImpactStrip";
+import { AfricanChallengeSection } from "@/components/sections/AfricanChallengeSection";
 import { EbonyiNeedsSection } from "@/components/sections/EbonyiNeedsSection";
+import { SdgAlignmentSection } from "@/components/sections/SdgAlignmentSection";
 import { RevealSection } from "@/components/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
-  title: "Our Impact & Needs Assessment",
+  title: "Our Impact & Evidence Framework",
   description:
-    "Verified VHAY reach statistics, October 2025 Ebonyi State 13-LGA / 70+ Communities Needs Assessment, Akaeze case study, and institutional accountability framework.",
+    "VHAY’s documented impact (500+ Ebonyians empowered, 600+ medical outreach reach, 13 countries), continental SDG statistics, Ebonyi 13-LGA assessment, and evidence framework.",
 };
 
 export default function ImpactPage() {
@@ -16,50 +21,59 @@ export default function ImpactPage() {
     <main>
       <PageHero
         breadcrumb="Our Impact"
-        title="Measurable Reach &"
-        highlight="Evidence-Based Impact"
-        description="VHAY combines grassroots fieldwork across 13 Ebonyi LGAs and 70+ communities with transparent beneficiary documentation and monitoring."
+        title="Documented Impact &"
+        highlight="Evidence-Based Development"
+        description="Consistent interventions, responsible partnerships, measurable outcomes, and alignment with the UN 2030 Sustainable Development Goals."
       />
 
-      <ImpactStrip />
+      <ImpactStrip showDetailedBullets />
+
+      <AfricanChallengeSection />
 
       <EbonyiNeedsSection showLink={false} />
 
-      {/* Accountability & Monitoring */}
+      <SdgAlignmentSection id="sdgs" />
+
+      {/* Significance & Reference Framework */}
       <RevealSection
         id="accountability"
-        className="bg-[var(--vhay-ivory)] py-14 border-t border-[var(--vhay-border)]"
+        className="bg-[var(--vhay-ivory)] py-14"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 border border-[var(--vhay-border)] space-y-4">
             <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)]">
-              Transparency &amp; Governance
+              Reference Framework &amp; Evidence
             </div>
             <h2 className="font-serif-editorial text-2xl font-bold">
-              Our Accountability Priorities
+              Authoritative Citations &amp; Accountability
             </h2>
             <p className="text-xs sm:text-sm text-[var(--vhay-muted)] leading-relaxed">
-              Public confidence is essential to non-profit stewardship. Every contribution is managed responsibly and directed towards its intended purpose:
+              {REFERENCE_FRAMEWORK.intro}
             </p>
             <ul className="space-y-2 text-xs sm:text-sm text-[var(--vhay-ink)]">
-              <li>• Documenting programme activities and verified beneficiaries.</li>
-              <li>• Maintaining clear records of donations and programme expenditure.</li>
-              <li>• Reporting openly on completed interventions and outcomes.</li>
-              <li>• Documenting field challenges and lessons learned.</li>
-              <li>• Monitoring beneficiary progress after skills &amp; equipment handovers.</li>
-              <li>• Reconciling historical and current impact figures before external audit.</li>
+              {REFERENCE_FRAMEWORK.references.map((ref) => (
+                <li
+                  key={ref}
+                  className="p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"
+                >
+                  {ref}
+                </li>
+              ))}
             </ul>
+            <p className="text-xs text-[var(--vhay-muted)] leading-relaxed pt-2 border-t border-[var(--vhay-border)]">
+              {REFERENCE_FRAMEWORK.recommendation}
+            </p>
           </div>
 
           <div className="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 border border-[var(--vhay-border)] space-y-4">
             <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)]">
-              Long-Term Societal Value
+              Significance Across Society
             </div>
             <h2 className="font-serif-editorial text-2xl font-bold">
-              Benefits Extending Beyond Individuals
+              Translating Potential Into Progress
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {BENEFITS_MATRIX.map((row) => (
+              {SIGNIFICANCE_GROUPS.map((row) => (
                 <div
                   key={row.group}
                   className="p-3.5 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)]"

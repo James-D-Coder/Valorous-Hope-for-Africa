@@ -19,12 +19,13 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://valoroushope.africa"),
   title: {
     default: "Valorous Hope for African Youths (VHAY) | Restoring Hope, Raising Leaders",
     template: "%s | Valorous Hope for African Youths (VHAY)",
   },
   description:
-    "Valorous Hope for African Youths (VHAY) is a Pan-African non-profit founded in July 2022 by Akuma Shedrack Chukwuebuka, empowering youths through skills acquisition, scholarships, healthcare, agriculture, and leadership.",
+    "Valorous Hope for African Youths (VHAY) is a youth-focused Pan-African nonprofit organisation working across youth empowerment, education, healthcare, agriculture, environment, entrepreneurship, and leadership.",
 };
 
 export default function RootLayout({
