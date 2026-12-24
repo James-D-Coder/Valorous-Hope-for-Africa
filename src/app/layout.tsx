@@ -20,6 +20,10 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://valoroushope.africa"),
+  icons: {
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
+  },
   title: {
     default: "Valorous Hope for African Youths (VHAY) | Restoring Hope, Raising Leaders",
     template: "%s | Valorous Hope for African Youths (VHAY)",

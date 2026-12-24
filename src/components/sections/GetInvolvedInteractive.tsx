@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
+import { submitVhayForm } from "@/lib/formSubmission";
 
 type PathwayId = "volunteer" | "scholar" | "equipment" | "partner";
 
@@ -75,7 +76,13 @@ export function GetInvolvedInteractive() {
 
   const [activeTab, setActiveTab] = useState<PathwayId>("volunteer");
   const [selectedOption, setSelectedOption] = useState(0);
-  const [submitted, setSubmitted] = useState(false);
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [location, setLocation] = useState("");
+  const [notes, setNotes] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState<string | null>(null);
 
   useEffect(() => {
     if (
@@ -84,11 +91,39 @@ export function GetInvolvedInteractive() {
     ) {
       setActiveTab(initialTab);
       setSelectedOption(0);
-      setSubmitted(false);
+      setFeedback(null);
     }
   }, [initialTab]);
 
   const current = PATHWAYS.find((p) => p.id === activeTab) ?? PATHWAYS[0];
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    const pathwayChoice = current.options[selectedOption];
+    const res = await submitVhayForm({
+      subject: `[VHAY Get Involved] ${current.label}: ${pathwayChoice}`,
+      formName: "Get Involved",
+      fields: {
+        Pathway: current.label,
+        Focus: pathwayChoice,
+        "Full Name / Organisation": fullName,
+        Email: email,
+        "Phone / WhatsApp": phone,
+        "State / Country": location,
+        Notes: notes,
+      },
+    });
+    setSubmitting(false);
+    setFeedback(res.message);
+    if (res.mode === "web3forms") {
+      setFullName("");
+      setEmail("");
+      setPhone("");
+      setLocation("");
+      setNotes("");
+    }
+  };
 
   return (
     <div className="space-y-8">
@@ -102,7 +137,7 @@ export function GetInvolvedInteractive() {
               onClick={() => {
                 setActiveTab(p.id);
                 setSelectedOption(0);
-                setSubmitted(false);
+                setFeedback(null);
               }}
               className={`px-4 py-3.5 rounded-xl text-xs sm:text-sm font-bold border text-left transition ${
                 active
@@ -150,7 +185,7 @@ export function GetInvolvedInteractive() {
                       type="button"
                       onClick={() => {
                         setSelectedOption(idx);
-                        setSubmitted(false);
+                        setFeedback(null);
                       }}
                       className={`text-left px-3.5 py-2.5 rounded-xl text-xs font-medium border transition ${
                         idx === selectedOption
@@ -165,23 +200,21 @@ export function GetInvolvedInteractive() {
                 </div>
               </div>
 
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSubmitted(true);
-                }}
-                className="space-y-3 pt-1"
-              >
+              <form onSubmit={handleSubmit} className="space-y-3 pt-1">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
                     type="text"
                     required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
                     placeholder="Full Name or Organisation"
                     className="px-3.5 py-2.5 rounded-xl border border-[var(--vhay-border)] bg-[var(--vhay-ivory)] text-xs focus:outline-none focus:border-[var(--vhay-gold)]"
                   />
                   <input
                     type="email"
                     required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     placeholder="Email Address"
                     className="px-3.5 py-2.5 rounded-xl border border-[var(--vhay-border)] bg-[var(--vhay-ivory)] text-xs focus:outline-none focus:border-[var(--vhay-gold)]"
                   />
@@ -189,37 +222,39 @@ export function GetInvolvedInteractive() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
                     type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
                     placeholder="Phone / WhatsApp Number"
                     className="px-3.5 py-2.5 rounded-xl border border-[var(--vhay-border)] bg-[var(--vhay-ivory)] text-xs focus:outline-none focus:border-[var(--vhay-gold)]"
                   />
                   <input
                     type="text"
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
                     placeholder="State / Country"
                     className="px-3.5 py-2.5 rounded-xl border border-[var(--vhay-border)] bg-[var(--vhay-ivory)] text-xs focus:outline-none focus:border-[var(--vhay-gold)]"
                   />
                 </div>
                 <textarea
                   rows={3}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
                   placeholder={`Share details about your pledge or availability for: ${current.options[selectedOption]}...`}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--vhay-border)] bg-[var(--vhay-ivory)] text-xs focus:outline-none focus:border-[var(--vhay-gold)]"
                 />
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[var(--vhay-gold)] text-[#171411] text-xs sm:text-sm font-bold hover:bg-[#C79138] transition"
+                  disabled={submitting}
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[var(--vhay-gold)] text-[#171411] text-xs sm:text-sm font-bold hover:bg-[#C79138] disabled:opacity-60 transition"
                 >
-                  {current.cta} →
+                  {submitting ? "Sending..." : `${current.cta} →`}
                 </button>
               </form>
 
-              {submitted && (
+              {feedback && (
                 <div className="p-4 rounded-xl bg-[#EEF7F1] border border-[#B4DEC2] text-xs text-[#1E4D3B] flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>
-                    Thank you! Your interest in{" "}
-                    <strong>{current.options[selectedOption]}</strong> has been
-                    recorded. Our coordination desk will follow up with verified
-                    programme details.
-                  </span>
+                  <span>{feedback}</span>
                 </div>
               )}
             </motion.div>

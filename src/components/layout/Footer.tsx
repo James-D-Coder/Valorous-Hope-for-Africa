@@ -3,18 +3,34 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { SITE_META } from "@/data/vhayData";
+import { SITE_META, SOCIAL_LINKS } from "@/data/vhayData";
 import { ProtectedEmailAction } from "@/components/ui/ProtectedEmailAction";
+import { SocialIcons } from "@/components/ui/SocialIcons";
+import { submitVhayForm } from "@/lib/formSubmission";
 
 export function Footer() {
   const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [subscribeMsg, setSubscribeMsg] = useState<string | null>(null);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
+    setSubmitting(true);
+    const res = await submitVhayForm({
+      subject: `[VHAY Newsletter] New Subscriber: ${email.trim()}`,
+      formName: "Newsletter Subscription",
+      fields: {
+        SubscriberEmail: email.trim(),
+      },
+    });
+    setSubmitting(false);
+    setSubscribeMsg(
+      res.mode === "web3forms"
+        ? "✓ Thank you for subscribing to VHAY field dispatches."
+        : "✓ Email app opened to register your subscription with info@valoroushope.africa."
+    );
+    if (res.mode === "web3forms") setEmail("");
   };
 
   return (
@@ -46,16 +62,15 @@ export function Footer() {
               />
               <button
                 type="submit"
-                className="px-4 py-2.5 rounded-lg bg-[#B6812E] text-[#171411] text-xs font-bold hover:bg-[#D4A14D] transition whitespace-nowrap"
+                disabled={submitting}
+                className="px-4 py-2.5 rounded-lg bg-[#B6812E] text-[#171411] text-xs font-bold hover:bg-[#D4A14D] disabled:opacity-60 transition whitespace-nowrap"
               >
-                Subscribe
+                {submitting ? "Sending..." : "Subscribe"}
               </button>
             </form>
           </div>
-          {subscribed && (
-            <p className="mt-2.5 text-xs text-[#8FC5A9]">
-              ✓ Thank you for subscribing to VHAY field dispatches.
-            </p>
+          {subscribeMsg && (
+            <p className="mt-2.5 text-xs text-[#8FC5A9]">{subscribeMsg}</p>
           )}
         </div>
       </div>
@@ -91,24 +106,9 @@ export function Footer() {
               <span className="italic text-[#D4A14D]">Motto: {SITE_META.motto}</span>
             </p>
 
-            <div className="flex items-center gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-2 pt-1">
               <ProtectedEmailAction variant="icon" />
-              {[
-                { label: "Facebook", badge: "f" },
-                { label: "Instagram", badge: "ig" },
-                { label: "X", badge: "X" },
-                { label: "YouTube", badge: "▶" },
-                { label: "LinkedIn", badge: "in" },
-              ].map((soc) => (
-                <Link
-                  key={soc.label}
-                  href="/contact"
-                  aria-label={`VHAY on ${soc.label}`}
-                  className="w-8 h-8 rounded-lg bg-[#1E1A16] border border-[#2E2923] flex items-center justify-center text-xs hover:border-[#B6812E] hover:text-[#F3D191] transition"
-                >
-                  {soc.badge}
-                </Link>
-              ))}
+              <SocialIcons variant="dark" />
             </div>
           </div>
 
@@ -149,6 +149,17 @@ export function Footer() {
             <div className="pt-2.5 border-t border-[#26211B] text-[11px] text-[#9E9589] space-y-1.5">
               <div><strong className="text-[#E5DDD0]">Web:</strong> {SITE_META.domain}</div>
               <div><ProtectedEmailAction variant="footer-link" /></div>
+              <div>
+                <strong className="text-[#E5DDD0]">WhatsApp:</strong>{" "}
+                <a
+                  href={SOCIAL_LINKS.find((s) => s.id === "whatsapp")?.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#F3D191] transition"
+                >
+                  {SITE_META.whatsappNumber}
+                </a>
+              </div>
               <div><strong className="text-[#E5DDD0]">Field Focus:</strong> Ebonyi State, Nigeria &amp; Pan-Africa</div>
               <div><strong className="text-[#E5DDD0]">Governance:</strong> Non-Profit Accountability Framework</div>
             </div>

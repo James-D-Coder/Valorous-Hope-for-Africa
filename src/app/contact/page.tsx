@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { SITE_META } from "@/data/vhayData";
+import { SITE_META, SOCIAL_LINKS } from "@/data/vhayData";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactFormClient } from "@/components/sections/ContactFormClient";
 import { ProtectedEmailAction } from "@/components/ui/ProtectedEmailAction";
+import { SocialIcons } from "@/components/ui/SocialIcons";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -44,12 +45,29 @@ export default function ContactPage() {
                   {SITE_META.domain}
                 </div>
                 <div>
+                  <strong className="text-[var(--vhay-ink)]">WhatsApp:</strong>{" "}
+                  <a
+                    href={SOCIAL_LINKS.find((s) => s.id === "whatsapp")?.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--vhay-gold)] hover:underline font-medium"
+                  >
+                    {SITE_META.whatsappNumber}
+                  </a>
+                </div>
+                <div>
                   <strong className="text-[var(--vhay-ink)]">Operational Focus:</strong>{" "}
                   Ebonyi State &amp; Nigeria-wide, 13 African Countries
                 </div>
               </div>
-              <div className="pt-3 border-t border-[var(--vhay-border)]">
+              <div className="pt-3 border-t border-[var(--vhay-border)] space-y-3">
                 <ProtectedEmailAction variant="button" />
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--vhay-muted)] mb-2">
+                    Official Channels
+                  </div>
+                  <SocialIcons variant="light" />
+                </div>
               </div>
             </div>
 

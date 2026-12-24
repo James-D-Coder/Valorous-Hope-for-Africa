@@ -2,6 +2,7 @@ export const SITE_META = {
   name: "Valorous Hope for African Youths",
   shortName: "VHAY",
   domain: "valoroushope.africa",
+  whatsappNumber: "+234 813 045 5576",
   founder: "Akuma Shedrack Chukwuebuka",
   founded: "July 2022",
   nature: "Pan-African Non-Profit Organisation",
@@ -13,6 +14,34 @@ export const SITE_META = {
   mission:
     "To restore hope, develop leadership, promote entrepreneurship, expand access to education and healthcare, and support sustainable community development through inclusive, transparent and people-centred interventions.",
 };
+
+export const SOCIAL_LINKS = [
+  {
+    id: "facebook",
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61585949947693&mibextid=ZbWKwL",
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/valoroushope?igsh=MXdwaXhkdTI1ZGpxcQ==",
+  },
+  {
+    id: "tiktok",
+    label: "TikTok",
+    href: "https://www.tiktok.com/@valorousafrica?_r=1&_t=ZS-9CSoaRnTCfl",
+  },
+  {
+    id: "x",
+    label: "X (Twitter)",
+    href: "https://x.com/valorousafrica?s=11",
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    href: "https://wa.me/2348130455576",
+  },
+] as const;
 
 export const ABOUT_PARAGRAPHS = [
   "Valorous Hope for African Youths (VHAY) is a youth-focused, Pan-African nonprofit organisation established to address some of the fundamental social, economic, educational, healthcare and environmental challenges limiting human development across African communities.",
