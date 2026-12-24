@@ -3,12 +3,7 @@
 import { useState } from "react";
 import { Mail, Check, Copy } from "lucide-react";
 
-const USER = "info";
-const DOMAIN = "valoroushope.africa";
-
-function buildEmail(): string {
-  return `${USER}@${DOMAIN}`;
-}
+const EMAIL_ADDRESS = "info@valoroushope.africa";
 
 export function ProtectedEmailAction({
   variant = "button",
@@ -17,29 +12,27 @@ export function ProtectedEmailAction({
   variant?: "icon" | "button" | "footer-link";
   className?: string;
 }) {
-  const [revealed, setRevealed] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const handleAction = async () => {
-    const addr = buildEmail();
-    setRevealed(true);
+  const handleCopyAndMail = async (e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
     try {
-      await navigator.clipboard.writeText(addr);
+      await navigator.clipboard.writeText(EMAIL_ADDRESS);
       setCopied(true);
       setTimeout(() => setCopied(false), 3000);
     } catch {
-      // Clipboard may be blocked in restricted frames; mailto still triggers
+      // Clipboard may be restricted in some contexts
     }
-    window.location.href = `mailto:${addr}`;
+    window.location.href = `mailto:${EMAIL_ADDRESS}`;
   };
 
   if (variant === "icon") {
     return (
-      <button
-        type="button"
-        onClick={handleAction}
-        title={copied ? "Email copied & opening mail app" : "Email VHAY"}
-        aria-label="Email VHAY"
+      <a
+        href={`mailto:${EMAIL_ADDRESS}`}
+        onClick={handleCopyAndMail}
+        title={copied ? "Copied & opening mail app" : `Email ${EMAIL_ADDRESS}`}
+        aria-label={`Email ${EMAIL_ADDRESS}`}
         className={`w-8 h-8 rounded-lg bg-[#1E1A16] border border-[#2E2923] flex items-center justify-center text-xs hover:border-[#B6812E] hover:text-[#F3D191] transition ${className}`}
       >
         {copied ? (
@@ -47,47 +40,42 @@ export function ProtectedEmailAction({
         ) : (
           <Mail className="w-3.5 h-3.5" />
         )}
-      </button>
+      </a>
     );
   }
 
   if (variant === "footer-link") {
     return (
-      <button
-        type="button"
-        onClick={handleAction}
-        className={`inline-flex items-center gap-1.5 hover:text-[#F3D191] transition text-left ${className}`}
+      <a
+        href={`mailto:${EMAIL_ADDRESS}`}
+        onClick={handleCopyAndMail}
+        className={`inline-flex items-center gap-1.5 text-[#E5DDD0] hover:text-[#F3D191] transition text-left ${className}`}
       >
         <Mail className="w-3.5 h-3.5 text-[#F3D191] shrink-0" />
-        <span>
-          {copied
-            ? "Copied & opening mail..."
-            : revealed
-              ? buildEmail()
-              : "Email Our Desk"}
-        </span>
-      </button>
+        <span>{EMAIL_ADDRESS}</span>
+        {copied && <span className="text-[10px] text-[#8FC5A9]">(Copied)</span>}
+      </a>
     );
   }
 
   return (
     <div className={`space-y-2 ${className}`}>
-      <button
-        type="button"
-        onClick={handleAction}
+      <a
+        href={`mailto:${EMAIL_ADDRESS}`}
+        onClick={handleCopyAndMail}
         className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[var(--vhay-ink)] text-white text-xs font-semibold hover:bg-[var(--vhay-gold)] hover:text-[#171411] transition shadow-xs"
       >
         <Mail className="w-4 h-4 shrink-0" />
-        <span>{revealed ? buildEmail() : "Email VHAY Official Desk"}</span>
+        <span>{EMAIL_ADDRESS}</span>
         {copied ? (
           <Check className="w-3.5 h-3.5 text-[#8FC5A9]" />
         ) : (
           <Copy className="w-3.5 h-3.5 opacity-75" />
         )}
-      </button>
+      </a>
       {copied && (
         <p className="text-[11px] text-[var(--vhay-forest)] font-medium">
-          ✓ Copied to clipboard &amp; opening your email app.
+          ✓ Copied {EMAIL_ADDRESS} to clipboard &amp; opening your email app.
         </p>
       )}
     </div>

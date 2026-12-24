@@ -1,6 +1,7 @@
 "use client";
 
-import { Info } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Info } from "lucide-react";
 import {
   IMPACT_BULLETS,
   IMPACT_METRICS,
@@ -86,11 +87,17 @@ export function ImpactStrip({ showDetailedBullets = false }: { showDetailedBulle
         )}
 
         {!showDetailedBullets && (
-          <div className="px-4 py-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)] text-xs text-[var(--vhay-muted)] flex items-start gap-2.5">
-            <Info className="w-4 h-4 text-[var(--vhay-gold)] shrink-0 mt-0.5" />
-            <span>
-              {IMPACT_STORY.fundingNote} {IMPACT_STORY.philosophyNote}
-            </span>
+          <div className="px-4 py-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)] text-xs text-[var(--vhay-muted)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="flex items-start gap-2.5">
+              <Info className="w-4 h-4 text-[var(--vhay-gold)] shrink-0 mt-0.5" />
+              <span>{IMPACT_STORY.philosophyNote}</span>
+            </div>
+            <Link
+              href="/impact"
+              className="inline-flex items-center gap-1 font-semibold text-[var(--vhay-gold)] hover:underline shrink-0"
+            >
+              Impact &amp; Continental Data <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         )}
       </div>

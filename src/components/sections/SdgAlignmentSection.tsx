@@ -80,7 +80,7 @@ export function SdgAlignmentSection({ id = "sdgs" }: { id?: string }) {
                     SDG {sdg.num}
                   </span>
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--vhay-muted)]">
-                    {sdg.isCorePriority ? "Established Link" : "Enabling Link"}
+                    {sdg.isCorePriority ? "Core Focus" : "Supporting Goal"}
                   </span>
                 </div>
                 <h3 className="font-serif-editorial text-base font-bold text-[var(--vhay-ink)]">

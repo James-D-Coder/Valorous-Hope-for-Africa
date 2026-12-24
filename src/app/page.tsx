@@ -6,8 +6,8 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import {
   ABOUT_PARAGRAPHS,
+  AGENDA_PILLARS,
   CORE_VALUES,
-  PHILOSOPHY_PAIRS,
   SDG_ALIGNMENTS,
   SITE_META,
   VHAY_PROMISE,
@@ -19,16 +19,13 @@ import {
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
 import { ImpactStrip } from "@/components/sections/ImpactStrip";
-import { AfricanChallengeSection } from "@/components/sections/AfricanChallengeSection";
-import { SevenPointAgendaSection } from "@/components/sections/SevenPointAgendaSection";
-import { EbonyiNeedsSection } from "@/components/sections/EbonyiNeedsSection";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function HomePage() {
   return (
     <main>
-      {/* SECTION 1: KINETIC HERO WITH REAL VIDEO */}
+      {/* 1. KINETIC HERO WITH REAL VIDEO */}
       <section className="relative bg-gradient-to-b from-[#FAF7F2] via-[#F7F1E6] to-[#FAF7F2] border-b border-[var(--vhay-border)] py-10 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -135,101 +132,164 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 2: IMPACT & ORGANISATIONAL FOOTPRINT */}
+      {/* 2. IMPACT FOOTPRINT STRIP */}
       <ImpactStrip />
 
-      {/* SECTION 3: AFRICAN DEVELOPMENT CHALLENGE (WHY VHAY MATTERS) */}
-      <AfricanChallengeSection />
-
-      {/* SECTION 4: VISION, MISSION & EMPOWERMENT MODEL */}
-      <RevealSection className="bg-white border-b border-[var(--vhay-border)] py-14 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-6 space-y-5">
-              <div className="gold-corner-frame bg-[var(--vhay-ivory)] rounded-2xl p-6 sm:p-7 border border-[var(--vhay-border)] shadow-xs">
-                <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">
-                  Our Vision
-                </div>
-                <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--vhay-ink)] mb-2.5">
-                  Empowered, Responsible &amp; Productive Youths
-                </h2>
-                <p className="text-sm text-[var(--vhay-muted)] leading-relaxed">
-                  {SITE_META.vision}
-                </p>
-              </div>
-
-              <div className="gold-corner-frame bg-[var(--vhay-ivory)] rounded-2xl p-6 sm:p-7 border border-[var(--vhay-border)] shadow-xs">
-                <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">
-                  Our Mission
-                </div>
-                <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--vhay-ink)] mb-2.5">
-                  Inclusive, Transparent &amp; People-Centred Action
-                </h2>
-                <p className="text-sm text-[var(--vhay-muted)] leading-relaxed">
-                  {SITE_META.mission}
-                </p>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 bg-[var(--vhay-ivory)] rounded-2xl p-6 sm:p-7 border border-[var(--vhay-border)] shadow-xs">
+      {/* 3. CONCISE VISION, MISSION & ABOUT TEASER */}
+      <RevealSection className="bg-[var(--vhay-ivory)] border-b border-[var(--vhay-border)] py-12 sm:py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="gold-corner-frame bg-white rounded-2xl p-6 sm:p-7 border border-[var(--vhay-border)] shadow-xs">
               <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">
-                About the Organisation
+                Our Vision
               </div>
               <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--vhay-ink)] mb-2">
-                Beyond Temporary Assistance
+                Empowered, Responsible &amp; Productive Youths
               </h2>
-              <p className="text-xs sm:text-sm text-[var(--vhay-muted)] leading-relaxed mb-4">
-                {ABOUT_PARAGRAPHS[3]} {ABOUT_PARAGRAPHS[5]}
+              <p className="text-sm text-[var(--vhay-muted)] leading-relaxed">
+                {SITE_META.vision}
               </p>
+            </div>
 
-              <div className="space-y-2">
-                {PHILOSOPHY_PAIRS.map((pair) => (
-                  <div
-                    key={pair.left}
-                    className="flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-xl bg-white border border-[var(--vhay-border)] hover:border-[var(--vhay-gold)] transition"
-                  >
-                    <span className="text-xs sm:text-sm font-semibold text-[var(--vhay-ink)]">
-                      {pair.left}
-                    </span>
-                    <span className="text-xs text-[var(--vhay-gold)] font-bold">⇄</span>
-                    <span className="text-xs sm:text-sm font-medium text-[var(--vhay-muted)] text-right">
-                      {pair.right}
-                    </span>
-                  </div>
-                ))}
+            <div className="gold-corner-frame bg-white rounded-2xl p-6 sm:p-7 border border-[var(--vhay-border)] shadow-xs">
+              <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">
+                Our Mission
               </div>
+              <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--vhay-ink)] mb-2">
+                Inclusive, Transparent &amp; People-Centred Action
+              </h2>
+              <p className="text-sm text-[var(--vhay-muted)] leading-relaxed">
+                {SITE_META.mission}
+              </p>
+            </div>
+          </div>
 
-              <div className="mt-5 pt-4 border-t border-[var(--vhay-border)] flex justify-between items-center text-xs">
-                <span className="text-[var(--vhay-muted)]">
-                  Reaching youths, women, children &amp; persons with disabilities.
-                </span>
+          <div className="rounded-2xl bg-white px-5 py-4 border border-[var(--vhay-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-xs sm:text-sm text-[var(--vhay-muted)]">
+              <strong className="text-[var(--vhay-ink)]">Beyond Temporary Assistance:</strong>{" "}
+              {ABOUT_PARAGRAPHS[5]}
+            </p>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--vhay-gold)] hover:underline shrink-0"
+            >
+              About VHAY &amp; Philosophy <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </RevealSection>
+
+      {/* 4. COMPACT 7-POINT AGENDA PREVIEW GRID */}
+      <RevealSection className="bg-white border-b border-[var(--vhay-border)] py-12 sm:py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">
+                Strategic Framework
+              </div>
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--vhay-ink)]">
+                Our Seven-Point Development Agenda
+              </h2>
+            </div>
+            <Link
+              href="/agenda"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)] text-xs font-semibold text-[var(--vhay-ink)] hover:border-[var(--vhay-gold)] transition"
+            >
+              Explore Full 7-Point Agenda <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {AGENDA_PILLARS.map((pillar) => (
+              <StaggerItem key={pillar.slug}>
                 <Link
-                  href="/about"
-                  className="font-semibold text-[var(--vhay-gold)] hover:underline shrink-0 ml-2"
+                  href="/agenda"
+                  className="h-full p-4 rounded-2xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)] hover:border-[var(--vhay-gold)] transition flex flex-col justify-between block"
                 >
-                  Full Overview →
+                  <div>
+                    <div className="text-base font-serif-editorial font-bold text-[var(--vhay-gold)]">
+                      {pillar.num}
+                    </div>
+                    <h3 className="font-serif-editorial text-sm sm:text-base font-bold text-[var(--vhay-ink)] mt-1">
+                      {pillar.shortTitle}
+                    </h3>
+                    <p className="text-xs text-[var(--vhay-muted)] mt-1.5 leading-relaxed line-clamp-3">
+                      {pillar.summary}
+                    </p>
+                  </div>
                 </Link>
-              </div>
+              </StaggerItem>
+            ))}
+
+            <StaggerItem>
+              <Link
+                href="/agenda"
+                className="h-full p-4 rounded-2xl bg-[#171411] text-[#FAF7F2] border border-[#2E2923] hover:border-[#D4A14D] transition flex flex-col justify-between"
+              >
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-widest text-[#F3D191]">
+                    Integrated Approach
+                  </div>
+                  <h3 className="font-serif-editorial text-base font-bold mt-1.5">
+                    See Interventions, Five Aims &amp; Impact Matrix
+                  </h3>
+                </div>
+                <span className="text-xs font-semibold text-[#F3D191] mt-4 inline-flex items-center gap-1">
+                  Open Agenda Page <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            </StaggerItem>
+          </StaggerGrid>
+        </div>
+      </RevealSection>
+
+      {/* 5. COMPACT EBONYI 13-LGA NEEDS SPOTLIGHT */}
+      <RevealSection className="bg-[#171411] text-[#FAF7F2] py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B6812E]/20 border border-[#B6812E]/40 text-xs font-semibold text-[#F3D191]">
+              Evidence-Based Fieldwork • October 2025
+            </div>
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold leading-tight">
+              13 Ebonyi LGAs. 70+ Communities. Real Needs Before Assumptions.
+            </h2>
+            <p className="text-xs sm:text-sm text-[#CEC5B9] leading-relaxed">
+              From clean water and rural school facilities to healthcare access and the decade-long electricity gap documented in Akaeze (Ivo LGA), VHAY grounds every intervention in verified community needs and ILO/UN development data.
+            </p>
+            <div className="pt-1">
+              <Link
+                href="/impact"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#B6812E] text-[#171411] text-xs font-bold hover:bg-[#D4A14D] transition"
+              >
+                Read Needs Report &amp; Continental Data <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#383128] bg-[#24201A]">
+              <Image
+                src="/media/programmes/ebonyi-elders-dialogue.jpg"
+                alt="VHAY field team engaging rural elders during Ebonyi needs assessment"
+                fill
+                sizes="(max-width: 1024px) 100vw, 500px"
+                style={{ objectPosition: "50% 62%" }}
+                className="object-cover scale-[1.01]"
+              />
             </div>
           </div>
         </div>
       </RevealSection>
 
-      {/* SECTION 5: SEVEN-POINT DEVELOPMENT AGENDA */}
-      <SevenPointAgendaSection />
-
-      {/* SECTION 6: EBONYI 13-LGA NEEDS ASSESSMENT */}
-      <EbonyiNeedsSection />
-
-      {/* SECTION 7: MAJOR PROGRAMMES & REAL EQUIPMENT PHOTOS */}
-      <RevealSection className="bg-[var(--vhay-ivory)] border-b border-[var(--vhay-border)] py-14 sm:py-16">
+      {/* 6. MAJOR PROGRAMMES & REAL EQUIPMENT PHOTOS */}
+      <RevealSection className="bg-[var(--vhay-ivory)] border-b border-[var(--vhay-border)] py-12 sm:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
             <div>
               <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">
                 Practical Interventions
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-4xl font-bold text-[var(--vhay-ink)]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--vhay-ink)]">
                 Skills Paired With Productive Tools
               </h2>
             </div>
@@ -248,7 +308,7 @@ export default function HomePage() {
                 pos: "50% 30%",
                 alt: "VHAY baking mixer and gas cylinder handover",
                 title: "Vocational & Digital Tools",
-                desc: "Free training across ~15 skill areas paired with laptops, sewing machines, and essential working equipment.",
+                desc: "Training across ~15 skill areas paired with laptops, sewing machines, and working tools.",
                 tag: "Training + Tools",
                 color: "text-[var(--vhay-gold)]",
               },
@@ -257,7 +317,7 @@ export default function HomePage() {
                 pos: "50% 32%",
                 alt: "VHAY educational uniform and notebook support",
                 title: "Scholarships & School Aid",
-                desc: "Reducing educational barriers for disadvantaged students, low-income homes, and at-risk learners.",
+                desc: "Reducing educational barriers for disadvantaged students and at-risk learners.",
                 tag: "Education for All",
                 color: "text-[var(--vhay-gold)]",
               },
@@ -266,7 +326,7 @@ export default function HomePage() {
                 pos: "50% 58%",
                 alt: "Volunteer medical outreach team serving community members",
                 title: "Free Medical Outreaches",
-                desc: "600+ people reached through preventive health education, screenings, and medical assistance.",
+                desc: "600+ people reached through preventive health education, screenings, and care.",
                 tag: "Health & Wellness",
                 color: "text-[var(--vhay-terracotta)]",
               },
@@ -314,67 +374,64 @@ export default function HomePage() {
         </div>
       </RevealSection>
 
-      {/* SECTION 8: FOUNDER SPOTLIGHT & UPDATED 8 CORE VALUES */}
-      <RevealSection className="bg-white border-b border-[var(--vhay-border)] py-14 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-5">
-              <div className="gold-corner-frame rounded-2xl bg-[var(--vhay-ivory)] p-3 border border-[var(--vhay-border)] shadow-sm">
-                <div className="relative aspect-[4/3] lg:aspect-[4/4.4] rounded-xl overflow-hidden bg-[#171411]">
-                  <Image
-                    src="/media/programmes/founder-speaking.jpg"
-                    alt="Akuma Shedrack Chukwuebuka, Founder of VHAY"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 480px"
-                    style={{ objectPosition: "50% 24%" }}
-                    className="object-cover scale-[1.01]"
-                  />
-                </div>
+      {/* 7. COMPACT FOUNDER SPOTLIGHT & 8 CORE VALUE PILLS */}
+      <RevealSection className="bg-white border-b border-[var(--vhay-border)] py-12 sm:py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-4">
+            <div className="gold-corner-frame rounded-2xl bg-[var(--vhay-ivory)] p-2.5 border border-[var(--vhay-border)] shadow-xs">
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#171411]">
+                <Image
+                  src="/media/programmes/founder-speaking.jpg"
+                  alt="Akuma Shedrack Chukwuebuka, Founder of VHAY"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 400px"
+                  style={{ objectPosition: "50% 24%" }}
+                  className="object-cover scale-[1.01]"
+                />
               </div>
             </div>
+          </div>
 
-            <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-8 space-y-4">
+            <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">
-                  Founder &amp; Leadership
+                  Founder &amp; Core Values
                 </div>
-                <h2 className="font-serif-editorial text-2xl sm:text-4xl font-bold text-[var(--vhay-ink)]">
+                <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--vhay-ink)]">
                   {SITE_META.founder}
                 </h2>
-                <p className="text-xs sm:text-sm text-[var(--vhay-muted)] mt-2.5 leading-relaxed">
-                  Youth development advocate, environmental advocate, and community-focused leader who founded VHAY in July 2022 with a commitment to serve even when resources were limited — building measurable, people-centred change across Africa.
-                </p>
               </div>
+              <Link
+                href="/about"
+                className="text-xs font-semibold text-[var(--vhay-gold)] hover:underline"
+              >
+                Full Bio, Values &amp; 10 Future Goals →
+              </Link>
+            </div>
 
-              <div>
-                <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-muted)] mb-3">
-                  Our Eight Core Values
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {CORE_VALUES.map((val) => (
-                    <div
-                      key={val.name}
-                      className="p-3 rounded-xl bg-[var(--vhay-ivory)] border border-[var(--vhay-border)] hover:border-[var(--vhay-gold)] transition"
-                    >
-                      <div className="text-xs font-bold text-[var(--vhay-ink)]">
-                        {val.name}
-                      </div>
-                      <div className="text-[11px] text-[var(--vhay-muted)] mt-0.5 leading-snug">
-                        {val.desc}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            <p className="text-xs sm:text-sm text-[var(--vhay-muted)] leading-relaxed">
+              Founded in July 2022 through personal contributions of the founder, volunteers, and supporters, VHAY is built on ethical, people-centred leadership.
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              {CORE_VALUES.map((val) => (
+                <span
+                  key={val.name}
+                  className="px-3 py-1.5 rounded-lg bg-[var(--vhay-ivory)] border border-[var(--vhay-border)] text-xs font-semibold text-[var(--vhay-ink)]"
+                >
+                  {val.name}
+                </span>
+              ))}
             </div>
           </div>
         </div>
       </RevealSection>
 
-      {/* SECTION 9: UN 2030 SDGs ALIGNMENT PREVIEW */}
-      <RevealSection className="bg-[var(--vhay-ivory)] border-b border-[var(--vhay-border)] py-12">
+      {/* 8. UN 2030 SDGs ALIGNMENT STRIP */}
+      <RevealSection className="bg-[var(--vhay-ivory)] border-b border-[var(--vhay-border)] py-11">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="max-w-2xl space-y-2">
+          <div className="max-w-2xl space-y-1.5">
             <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)]">
               Global Framework • UN 2030 Agenda
             </div>
@@ -382,7 +439,7 @@ export default function HomePage() {
               Aligned With All 17 Sustainable Development Goals
             </h2>
             <p className="text-xs sm:text-sm text-[var(--vhay-muted)] leading-relaxed">
-              VHAY’s seven-point agenda connects most directly with SDGs 1–6, 8, 10, 12, 13, 15, 16, and 17 while supporting broader enabling contributions across all 17 goals.
+              Our seven-point agenda connects most directly with SDGs 1–6, 8, 10, 12, 13, 15, 16, and 17 while supporting broader contributions across all 17 goals.
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5 lg:max-w-md justify-start lg:justify-end">
@@ -406,15 +463,15 @@ export default function HomePage() {
         </div>
       </RevealSection>
 
-      {/* SECTION 10: ORIGINAL DOCUMENTARIES & REELS */}
-      <RevealSection className="bg-white border-b border-[var(--vhay-border)] py-14 sm:py-16">
+      {/* 9. ORIGINAL FIELD VIDEOS */}
+      <RevealSection className="bg-white border-b border-[var(--vhay-border)] py-12 sm:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
             <div>
               <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)] mb-1">
                 Documented Proof &amp; Stories
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-4xl font-bold text-[var(--vhay-ink)]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--vhay-ink)]">
                 Original Field Videos &amp; Documentary Archive
               </h2>
             </div>
@@ -441,11 +498,11 @@ export default function HomePage() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="p-4 sm:p-5">
+                <div className="p-4">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--vhay-gold)]">
                     Original VHAY Footage
                   </div>
-                  <h3 className="font-serif-editorial text-base sm:text-lg font-bold mt-0.5">
+                  <h3 className="font-serif-editorial text-base font-bold mt-0.5">
                     {vid.title}
                   </h3>
                   <p className="text-xs text-[var(--vhay-muted)] mt-1 leading-relaxed">
@@ -458,41 +515,36 @@ export default function HomePage() {
         </div>
       </RevealSection>
 
-      {/* SECTION 11: THE VHAY PROMISE & JOIN CTA */}
-      <RevealSection className="bg-[var(--vhay-ivory)] py-14 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          {/* The VHAY Promise */}
-          <div className="gold-corner-frame rounded-3xl bg-white border border-[var(--vhay-border)] p-6 sm:p-10 shadow-xs">
-            <div className="max-w-4xl space-y-3.5">
+      {/* 10. COMPACT VHAY PROMISE QUOTE + JOIN CTA */}
+      <RevealSection className="bg-[var(--vhay-ivory)] py-12 sm:py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="rounded-2xl bg-white border border-[var(--vhay-border)] p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="max-w-3xl space-y-1.5">
               <div className="text-xs font-bold uppercase tracking-widest text-[var(--vhay-gold)]">
                 The VHAY Promise
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[var(--vhay-ink)]">
-                Investments in Human Dignity, Opportunity &amp; Africa’s Future
-              </h2>
-              <div className="space-y-3 text-xs sm:text-sm text-[var(--vhay-muted)] leading-relaxed">
-                {VHAY_PROMISE.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-              <div className="pt-2 text-xs font-bold text-[var(--vhay-ink)]">
-                {SITE_META.tagline}{" "}
-                <span className="text-[var(--vhay-gold)] ml-1">• {SITE_META.motto}</span>
-              </div>
+              <p className="font-serif-editorial text-base sm:text-lg font-semibold text-[var(--vhay-ink)] leading-snug text-justify">
+                “{VHAY_PROMISE[0]} {VHAY_PROMISE[1]}”
+              </p>
             </div>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--vhay-gold)] hover:underline shrink-0"
+            >
+              Read Full Promise <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
-          {/* Join the Movement CTA */}
-          <div className="rounded-3xl bg-gradient-to-br from-[#171411] via-[#241E17] to-[#171411] text-[#FAF7F2] p-6 sm:p-10 lg:p-12 border border-[#383128]">
+          <div className="rounded-3xl bg-gradient-to-br from-[#171411] via-[#241E17] to-[#171411] text-[#FAF7F2] p-6 sm:p-10 border border-[#383128]">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-2xl">
                 <div className="text-xs font-bold uppercase tracking-widest text-[#F3D191] mb-2">
                   Join the Movement
                 </div>
-                <h2 className="font-serif-editorial text-2xl sm:text-4xl font-bold">
+                <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold">
                   Together, We Can Build a Better Africa.
                 </h2>
-                <p className="text-xs sm:text-sm text-[#CEC5B9] mt-2.5 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#CEC5B9] mt-2 leading-relaxed">
                   Partner with VHAY to expand skills training, scholarships, healthcare outreaches, and sustainable community transformation.
                 </p>
               </div>
@@ -504,7 +556,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-7">
               {[
                 { tab: "volunteer", title: "Become a Volunteer", desc: "Medical professionals, mentors, trainers & field coordinators." },
                 { tab: "scholar", title: "Sponsor a Scholar", desc: "Keep disadvantaged children in school with tuition & books." },

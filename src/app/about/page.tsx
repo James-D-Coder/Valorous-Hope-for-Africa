@@ -258,7 +258,7 @@ export default function AboutPage() {
           <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold">
             Measured by Lives Improved &amp; Communities Strengthened
           </h2>
-          <div className="space-y-3 text-xs sm:text-sm text-[var(--vhay-muted)] leading-relaxed">
+          <div className="space-y-3 text-xs sm:text-sm text-[var(--vhay-muted)] leading-relaxed text-justify">
             {VHAY_PROMISE.map((p) => (
               <p key={p}>{p}</p>
             ))}
